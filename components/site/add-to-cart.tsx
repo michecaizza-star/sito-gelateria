@@ -6,8 +6,10 @@ import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart-context";
 import { getPrice, getVariants, variantId } from "@/lib/pricing";
 import type { Product } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 export function AddToCart({ product }: { product: Product }) {
+  const { t } = useLocale();
   const variants = getVariants(product.slug);
   const [flavor, setFlavor] = useState(variants?.flavors?.[0]);
   const [size, setSize] = useState(variants?.sizes?.[0]);
@@ -33,7 +35,7 @@ export function AddToCart({ product }: { product: Product }) {
       {variants?.flavors && (
         <div>
           <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.15em] text-testo/50">
-            Gusto
+            {t.addToCart.flavorLabel}
           </p>
           <div className="flex flex-wrap gap-2">
             {variants.flavors.map((f) => (
@@ -58,7 +60,7 @@ export function AddToCart({ product }: { product: Product }) {
       {variants?.sizes && (
         <div>
           <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.15em] text-testo/50">
-            Formato
+            {t.addToCart.sizeLabel}
           </p>
           <div className="flex flex-wrap gap-2">
             {variants.sizes.map((s) => (
@@ -93,12 +95,12 @@ export function AddToCart({ product }: { product: Product }) {
         {justAdded ? (
           <>
             <Check className="h-4 w-4" />
-            Aggiunto
+            {t.addToCart.addedButton}
           </>
         ) : (
           <>
             <ShoppingBag className="h-4 w-4" />
-            Aggiungi al carrello
+            {t.addToCart.addButton}
           </>
         )}
       </button>
