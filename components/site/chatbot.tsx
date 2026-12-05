@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Send, X } from "lucide-react";
 import { getChatbotReply, type ChatLink } from "@/lib/chatbot";
 import { useChatbot } from "@/lib/chatbot-context";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 interface Message {
   role: "user" | "bot";
@@ -13,16 +14,12 @@ interface Message {
   suggestions?: string[];
 }
 
-const WELCOME: Message = {
-  role: "bot",
-  text: "Ciao! Sono l'assistente MARÌ 🍋 Chiedimi di prodotti, materie prime, formati, conservazione, spedizioni o ordini.",
-  suggestions: ["Che prodotti avete?", "Come si conservano i biscotti Regina?", "Come ordino?"],
-};
-
 export function Chatbot() {
+  const { t } = useLocale();
   const { isOpen, toggleChatbot, closeChatbot, pendingQuery, consumePendingQuery } = useChatbot();
-  const [messages, setMessages] = useState<Message[]>([WELCOME]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
+  const welcome: Message = { role: "bot", text: t.chatbot.welcomeText, suggestions: t.chatbot.welcomeSuggestions };
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,7 +29,7 @@ export function Chatbot() {
   function send(text: string) {
     const trimmed = text.trim();
     if (!trimmed) return;
-    const reply = getChatbotReply(trimmed);
+    const reply = getChatbotReply(trimmed, t);
     setMessages((prev) => [
       ...prev,
       { role: "user", text: trimmed },
@@ -61,7 +58,7 @@ export function Chatbot() {
       <button
         type="button"
         onClick={toggleChatbot}
-        aria-label={isOpen ? "Chiudi assistente MARÌ" : "Apri assistente MARÌ"}
+        aria-label={isOpen ? t.chatbot.closeAria : t.chatbot.openAria}
         className="fixed bottom-24 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-oro/40 bg-notte text-oro shadow-[0_10px_30px_rgba(10,47,82,0.35)] transition-transform hover:scale-105 sm:bottom-28 sm:right-8"
       >
         {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
@@ -79,12 +76,12 @@ export function Chatbot() {
             <div className="flex items-center justify-between gap-2.5 border-b border-notte/10 bg-notte px-5 py-4 text-avorio">
               <span className="flex items-center gap-2.5">
                 <Bot className="h-5 w-5 text-oro" />
-                <p className="font-display text-lg italic">Assistente MARÌ</p>
+                <p className="font-display text-lg italic">{t.chatbot.title}</p>
               </span>
               <button
                 type="button"
                 onClick={closeChatbot}
-                aria-label="Chiudi"
+                aria-label={t.chatbot.closeButtonAria}
                 className="text-avorio/70 hover:text-avorio"
               >
                 <X className="h-5 w-5" />
@@ -92,7 +89,7 @@ export function Chatbot() {
             </div>
 
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-              {messages.map((m, i) => (
+              {[welcome, ...messages].map((m, i) => (
                 <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                   <div
                     className={
@@ -142,12 +139,12 @@ export function Chatbot() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Scrivi una domanda…"
+                placeholder={t.chatbot.inputPlaceholder}
                 className="w-full flex-1 rounded-full border border-notte/20 bg-transparent px-4 py-2 text-sm text-notte outline-none placeholder:text-testo/40 focus:border-oro"
               />
               <button
                 type="submit"
-                aria-label="Invia"
+                aria-label={t.chatbot.sendAria}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-notte text-avorio transition-colors hover:bg-mari"
               >
                 <Send className="h-4 w-4" />

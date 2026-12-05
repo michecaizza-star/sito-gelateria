@@ -1,7 +1,6 @@
 import {
   products,
   ingredients,
-  openingHours,
   contactInfo,
   waLink,
   NEWSLETTER_DISCOUNT_CODE,
@@ -11,6 +10,7 @@ import {
   type Ingredient,
 } from "@/lib/site-content";
 import { getPrice, getVariants } from "@/lib/pricing";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 export interface ChatLink {
   label: string;
@@ -27,7 +27,7 @@ export interface ChatReply {
 function normalize(text: string): string {
   return text
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .replace(/\s+/g, " ")
@@ -71,11 +71,19 @@ function fmtPrice(value: number) {
   return value.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
 }
 
+function fill(template: string, replacements: Record<string, string>): string {
+  return template.replace(/\{\{(\w+)\}\}/g, (match, key: string) => replacements[key] ?? match);
+}
+
 interface Entry<T> {
   item: T;
   aliases: string[]; // parole/frasi normalizzate, dalla più che dalla meno specifica
 }
 
+// Le parole chiave di ricerca restano in italiano (compreso l'elenco alias
+// sotto e le regex più in basso): il chatbot interpreta l'input scritto
+// dall'utente, che nella pratica resterà prevalentemente in italiano,
+// mentre le RISPOSTE del bot sono tradotte nella lingua scelta dal sito.
 const PRODUCT_ALIASES: Record<string, string[]> = {
   "biscotti-regina": ["biscotti regina", "biscotto regina", "regina"],
   zuccotti: ["zuccotti", "zuccotto"],
@@ -133,27 +141,30 @@ function findProductsByIngredient(ingredient: Ingredient): Product[] {
   return products.filter((p) => normalize(p.ingredient).includes(key));
 }
 
-function describeProduct(product: Product): string {
+function describeProduct(product: Product, dict: Dictionary): string {
+  const c = dict.chatbot.describeProduct;
+  const item = dict.products.items[product.slug];
   const variants = getVariants(product.slug);
   const price = getPrice(product.slug);
-  const parts = [`${product.name} — ${product.description}`, `Materia prima protagonista: ${product.ingredient}.`];
-  if (variants?.sizes?.length) parts.push(`Formati: ${variants.sizes.join(", ")}.`);
-  if (variants?.flavors?.length) parts.push(`Gusti disponibili: ${variants.flavors.join(", ")}.`);
-  parts.push(price != null ? `Prezzo indicativo: ${fmtPrice(price)}.` : "Prezzo da confermare su WhatsApp.");
-  parts.push(`Conservazione: ${product.conservation}`);
+  const parts = [`${item.name} — ${item.description}`, `${c.ingredientPrefix}${item.ingredient}.`];
+  if (variants?.sizes?.length) parts.push(`${c.sizesPrefix}${variants.sizes.join(", ")}.`);
+  if (variants?.flavors?.length) parts.push(`${c.flavorsPrefix}${variants.flavors.join(", ")}.`);
+  parts.push(price != null ? `${c.pricePrefix}${fmtPrice(price)}.` : c.priceUnknown);
+  parts.push(`${c.conservationPrefix}${item.conservation}`);
   return parts.join("\n");
 }
 
-function describeIngredient(ingredient: Ingredient): string {
-  const parts = [`${ingredient.name} — ${ingredient.origin}`, ingredient.story];
-  if (ingredient.usedIn) parts.push(`La trovi in: ${ingredient.usedIn}.`);
+function describeIngredient(ingredient: Ingredient, dict: Dictionary): string {
+  const c = dict.chatbot.describeIngredient;
+  const item = dict.materiePrime.ingredients[ingredient.slug as keyof typeof dict.materiePrime.ingredients];
+  const parts = [`${item.name} — ${item.origin}`, item.story];
+  if (item.usedIn) parts.push(`${c.foundInPrefix}${item.usedIn}.`);
   const related = findProductsByIngredient(ingredient);
-  if (related.length) parts.push(`La trovi protagonista in: ${related.map((p) => p.name).join(", ")}.`);
+  if (related.length) {
+    parts.push(`${c.featuredInPrefix}${related.map((p) => dict.products.items[p.slug].name).join(", ")}.`);
+  }
   return parts.join("\n");
 }
-
-const PRODUCT_LIST_TEXT = products.map((p) => `• ${p.name}`).join("\n");
-const INGREDIENT_LIST_TEXT = ingredients.map((i) => `• ${i.name} (${i.origin})`).join("\n");
 
 const GREETING_RE = /\b(ciao|salve|buongiorno|buonasera|buondi|hey|ehi|oi)\b/;
 const THANKS_RE = /\b(grazie|perfetto|ok|va bene|top|ottimo|super|figo)\b/;
@@ -171,141 +182,145 @@ const LOCATION_RE = /(dove siete|indirizzo|negozio|dove si trova|come arrivo|dov
 const HORECA_RE = /(horeca|ristorante|bar\b|hotel|ingrosso|rivenditore|attivita|b2b)/;
 const HUMAN_RE = /(parlare con|operatore|persona vera|umano|assistenza)/;
 
-const FALLBACK_SUGGESTIONS = ["Che prodotti avete?", "Come ordino?", "Quanto costa la spedizione?"];
-
-export function getChatbotReply(rawText: string): ChatReply {
+export function getChatbotReply(rawText: string, dict: Dictionary): ChatReply {
+  const c = dict.chatbot;
   const text = normalize(rawText);
   const tokens = tokenize(text);
 
+  const productListText = products.map((p) => `• ${dict.products.items[p.slug].name}`).join("\n");
+  const ingredientListText = ingredients
+    .map((i) => {
+      const item = dict.materiePrime.ingredients[i.slug as keyof typeof dict.materiePrime.ingredients];
+      return `• ${item.name} (${item.origin})`;
+    })
+    .join("\n");
+
   if (!text) {
-    return {
-      text: "Dimmi pure! Posso aiutarti con prodotti, materie prime, formati, conservazione, spedizioni e ordini.",
-      suggestions: FALLBACK_SUGGESTIONS,
-    };
+    return { text: c.emptyText, suggestions: c.fallbackSuggestions };
   }
 
   if (CAPABILITIES_RE.test(text)) {
     return {
-      text: "Sono l'assistente virtuale di MARÌ: rispondo usando le informazioni reali del sito (prodotti, materie prime, formati, prezzi, conservazione, spedizioni, sconti e ordini). Non sono una persona — per tutto il resto ti metto in contatto con noi su WhatsApp.",
-      links: [{ label: "Apri WhatsApp", href: waLink(), external: true }],
+      text: c.capabilitiesText,
+      links: [{ label: c.openWhatsAppLabel, href: waLink(), external: true }],
     };
   }
 
   if (GREETING_RE.test(text) && tokens.length < 6) {
-    return {
-      text: "Ciao! Sono l'assistente MARÌ 🍋 Posso aiutarti con prodotti, ingredienti, formati, conservazione, spedizioni e ordini. Cosa vuoi sapere?",
-      suggestions: ["Che prodotti avete?", "Che materie prime usate?", "Come ordino?"],
-    };
+    return { text: c.greetingText, suggestions: c.greetingSuggestions };
   }
 
   if (THANKS_RE.test(text) && tokens.length < 4) {
-    return { text: "Di nulla! Se hai altre domande sono qui. Tastalu! 🍋" };
+    return { text: c.thanksText };
   }
 
   const product = findBestMatch(text, tokens, productEntries);
   if (product) {
     return {
-      text: describeProduct(product),
-      links: [{ label: `Scopri ${product.name}`, href: `/prodotti/${product.slug}` }],
+      text: describeProduct(product, dict),
+      links: [{ label: `${c.discoverProductLabelPrefix}${dict.products.items[product.slug].name}`, href: `/prodotti/${product.slug}` }],
     };
   }
 
   const ingredient = findBestMatch(text, tokens, ingredientEntries);
   if (ingredient) {
     return {
-      text: describeIngredient(ingredient),
-      links: [{ label: "Scopri le materie prime", href: "/#materie-prime" }],
+      text: describeIngredient(ingredient, dict),
+      links: [{ label: c.discoverIngredientsLabel, href: "/#materie-prime" }],
     };
   }
 
   if (PRODUCT_LIST_RE.test(text)) {
     return {
-      text: `Ecco i nostri prodotti:\n${PRODUCT_LIST_TEXT}\n\nChiedimi di uno in particolare per formati, prezzo e conservazione.`,
-      links: [{ label: "Vai ai prodotti", href: "/#prodotti" }],
+      text: `${c.productListIntro}\n${productListText}\n\n${c.productListOutro}`,
+      links: [{ label: c.goToProductsLabel, href: "/#prodotti" }],
     };
   }
 
   if (INGREDIENT_LIST_RE.test(text)) {
     return {
-      text: `Le nostre materie prime, quasi tutte siciliane:\n${INGREDIENT_LIST_TEXT}`,
-      links: [{ label: "Scopri le materie prime", href: "/#materie-prime" }],
+      text: `${c.ingredientListIntro}\n${ingredientListText}`,
+      links: [{ label: c.discoverIngredientsLabel, href: "/#materie-prime" }],
     };
   }
 
   if (CONSERVATION_RE.test(text)) {
     return {
-      text: "La conservazione cambia da prodotto a prodotto (alcuni si conservano a temperatura ambiente, altri in frigorifero). Dimmi il nome del prodotto e ti dico come conservarlo al meglio!",
-      suggestions: products.slice(0, 4).map((p) => `Come si conserva ${p.name}?`),
+      text: c.conservationText,
+      suggestions: products.slice(0, 4).map((p) => `${c.conservationSuggestionPrefix}${dict.products.items[p.slug].name}${c.conservationSuggestionSuffix}`),
     };
   }
 
   if (SIZE_RE.test(text)) {
     return {
-      text: "I formati variano da prodotto a prodotto. Dimmi quale prodotto ti interessa e ti dico i formati e i gusti disponibili.",
-      suggestions: products.slice(0, 4).map((p) => `Formati di ${p.name}`),
+      text: c.sizeText,
+      suggestions: products.slice(0, 4).map((p) => `${c.sizeSuggestionPrefix}${dict.products.items[p.slug].name}`),
     };
   }
 
   if (DISCOUNT_RE.test(text)) {
     return {
-      text: `Iscrivendoti alla newsletter ricevi subito un codice sconto del 10% sul primo ordine, da inserire nel carrello. Se ce l'hai già, il codice è ${NEWSLETTER_DISCOUNT_CODE}.`,
-      links: [{ label: "Iscriviti alla newsletter", href: "/#top" }],
+      text: fill(c.discountTemplate, { CODE: NEWSLETTER_DISCOUNT_CODE }),
+      links: [{ label: c.subscribeNewsletterLabel, href: "/#top" }],
     };
   }
 
   if (SHIPPING_RE.test(text)) {
     return {
-      text: `Spedizione gratuita sopra i ${fmtPrice(FREE_SHIPPING_THRESHOLD)} di spesa, altrimenti ${fmtPrice(SHIPPING_COST)}. Puoi vedere il totale aggiornato direttamente nel carrello.`,
+      text: fill(c.shippingTemplate, {
+        THRESHOLD: fmtPrice(FREE_SHIPPING_THRESHOLD),
+        COST: fmtPrice(SHIPPING_COST),
+      }),
     };
   }
 
   if (PRICE_RE.test(text)) {
     return {
-      text: "I prezzi sono indicati su ogni prodotto e nel carrello (li trovi anche sommati con spedizione e eventuale sconto). Dimmi un prodotto specifico se vuoi il suo prezzo.",
-      links: [{ label: "Vai ai prodotti", href: "/#prodotti" }],
+      text: c.priceText,
+      links: [{ label: c.goToProductsLabel, href: "/#prodotti" }],
     };
   }
 
   if (ORDER_RE.test(text)) {
     return {
-      text: "Per ordinare: scegli i prodotti nella sezione Prodotti, aggiungili al carrello (icona in alto a destra), poi clicca su \"Vai al pagamento\". Puoi pagare con WhatsApp, PayPal o carta (Nexi).",
+      text: c.orderText,
       links: [
-        { label: "Vai ai prodotti", href: "/#prodotti" },
-        { label: "Scrivici su WhatsApp", href: waLink(), external: true },
+        { label: c.goToProductsLabel, href: "/#prodotti" },
+        { label: c.writeWhatsAppLabel, href: waLink(), external: true },
       ],
     };
   }
 
   if (HOURS_RE.test(text)) {
     return {
-      text: `I nostri orari:\n${openingHours.map((o) => `${o.day}: ${o.hours}`).join("\n")}`,
+      text: `${c.hoursIntro}\n${dict.contact.openingHours.map((o) => `${o.day}: ${o.hours}`).join("\n")}`,
     };
   }
 
   if (LOCATION_RE.test(text)) {
     return {
-      text: `Ci trovi a ${contactInfo.address}.`,
-      links: [{ label: "Vai ai contatti", href: "/#contatti" }],
+      text: fill(c.locationTemplate, { ADDRESS: contactInfo.address }),
+      links: [{ label: c.goToContactsLabel, href: "/#contatti" }],
     };
   }
 
   if (HORECA_RE.test(text)) {
     return {
-      text: "Realizziamo prodotti personalizzati per bar, hotel, ristoranti e attività Horeca. Raccontaci la tua idea nel modulo dedicato.",
-      links: [{ label: "Vai a MARÌ per Horeca", href: "/#horeca" }],
+      text: c.horecaText,
+      links: [{ label: c.goToHorecaLabel, href: "/#horeca" }],
     };
   }
 
   if (HUMAN_RE.test(text)) {
     return {
-      text: "Certo! Scrivici direttamente su WhatsApp, ti rispondiamo il prima possibile.",
-      links: [{ label: "Apri WhatsApp", href: waLink(), external: true }],
+      text: c.humanText,
+      links: [{ label: c.openWhatsAppLabel, href: waLink(), external: true }],
     };
   }
 
   return {
-    text: "Non sono sicura di aver capito bene! Posso aiutarti con prodotti, materie prime, formati, conservazione, spedizioni o ordini. Oppure scrivici direttamente su WhatsApp.",
-    suggestions: FALLBACK_SUGGESTIONS,
-    links: [{ label: "Scrivici su WhatsApp", href: waLink(), external: true }],
+    text: c.fallbackText,
+    suggestions: c.fallbackSuggestions,
+    links: [{ label: c.writeWhatsAppLabel, href: waLink(), external: true }],
   };
 }

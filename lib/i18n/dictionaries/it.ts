@@ -571,6 +571,81 @@ const it = {
     },
     conservationLabel: "Conservazione",
   },
+
+  chatbot: {
+    openAria: "Apri assistente MARÌ",
+    closeAria: "Chiudi assistente MARÌ",
+    closeButtonAria: "Chiudi",
+    title: "Assistente MARÌ",
+    inputPlaceholder: "Scrivi una domanda…",
+    sendAria: "Invia",
+
+    welcomeText: "Ciao! Sono l'assistente MARÌ 🍋 Chiedimi di prodotti, materie prime, formati, conservazione, spedizioni o ordini.",
+    welcomeSuggestions: ["Che prodotti avete?", "Come si conservano i biscotti Regina?", "Come ordino?"],
+
+    emptyText: "Dimmi pure! Posso aiutarti con prodotti, materie prime, formati, conservazione, spedizioni e ordini.",
+    fallbackSuggestions: ["Che prodotti avete?", "Come ordino?", "Quanto costa la spedizione?"],
+
+    capabilitiesText: "Sono l'assistente virtuale di MARÌ: rispondo usando le informazioni reali del sito (prodotti, materie prime, formati, prezzi, conservazione, spedizioni, sconti e ordini). Non sono una persona — per tutto il resto ti metto in contatto con noi su WhatsApp.",
+    openWhatsAppLabel: "Apri WhatsApp",
+
+    greetingText: "Ciao! Sono l'assistente MARÌ 🍋 Posso aiutarti con prodotti, ingredienti, formati, conservazione, spedizioni e ordini. Cosa vuoi sapere?",
+    greetingSuggestions: ["Che prodotti avete?", "Che materie prime usate?", "Come ordino?"],
+
+    thanksText: "Di nulla! Se hai altre domande sono qui. Tastalu! 🍋",
+
+    discoverProductLabelPrefix: "Scopri ",
+    discoverIngredientsLabel: "Scopri le materie prime",
+
+    productListIntro: "Ecco i nostri prodotti:",
+    productListOutro: "Chiedimi di uno in particolare per formati, prezzo e conservazione.",
+    goToProductsLabel: "Vai ai prodotti",
+
+    ingredientListIntro: "Le nostre materie prime, quasi tutte siciliane:",
+
+    conservationText: "La conservazione cambia da prodotto a prodotto (alcuni si conservano a temperatura ambiente, altri in frigorifero). Dimmi il nome del prodotto e ti dico come conservarlo al meglio!",
+    conservationSuggestionPrefix: "Come si conserva ",
+    conservationSuggestionSuffix: "?",
+
+    sizeText: "I formati variano da prodotto a prodotto. Dimmi quale prodotto ti interessa e ti dico i formati e i gusti disponibili.",
+    sizeSuggestionPrefix: "Formati di ",
+
+    discountTemplate: "Iscrivendoti alla newsletter ricevi subito un codice sconto del 10% sul primo ordine, da inserire nel carrello. Se ce l'hai già, il codice è {{CODE}}.",
+    subscribeNewsletterLabel: "Iscriviti alla newsletter",
+
+    shippingTemplate: "Spedizione gratuita sopra i {{THRESHOLD}} di spesa, altrimenti {{COST}}. Puoi vedere il totale aggiornato direttamente nel carrello.",
+
+    priceText: "I prezzi sono indicati su ogni prodotto e nel carrello (li trovi anche sommati con spedizione e eventuale sconto). Dimmi un prodotto specifico se vuoi il suo prezzo.",
+
+    orderText: "Per ordinare: scegli i prodotti nella sezione Prodotti, aggiungili al carrello (icona in alto a destra), poi clicca su \"Vai al pagamento\". Puoi pagare con WhatsApp, PayPal o carta (Nexi).",
+    writeWhatsAppLabel: "Scrivici su WhatsApp",
+
+    hoursIntro: "I nostri orari:",
+
+    locationTemplate: "Ci trovi a {{ADDRESS}}.",
+    goToContactsLabel: "Vai ai contatti",
+
+    horecaText: "Realizziamo prodotti personalizzati per bar, hotel, ristoranti e attività Horeca. Raccontaci la tua idea nel modulo dedicato.",
+    goToHorecaLabel: "Vai a MARÌ per Horeca",
+
+    humanText: "Certo! Scrivici direttamente su WhatsApp, ti rispondiamo il prima possibile.",
+
+    fallbackText: "Non sono sicura di aver capito bene! Posso aiutarti con prodotti, materie prime, formati, conservazione, spedizioni o ordini. Oppure scrivici direttamente su WhatsApp.",
+
+    describeProduct: {
+      ingredientPrefix: "Materia prima protagonista: ",
+      sizesPrefix: "Formati: ",
+      flavorsPrefix: "Gusti disponibili: ",
+      pricePrefix: "Prezzo indicativo: ",
+      priceUnknown: "Prezzo da confermare su WhatsApp.",
+      conservationPrefix: "Conservazione: ",
+    },
+
+    describeIngredient: {
+      foundInPrefix: "La trovi in: ",
+      featuredInPrefix: "La trovi protagonista in: ",
+    },
+  },
 };
 
 export default it;

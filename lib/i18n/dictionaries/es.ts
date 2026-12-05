@@ -569,6 +569,81 @@ const es: Dictionary = {
     },
     conservationLabel: "Conservación",
   },
+
+  chatbot: {
+    openAria: "Abrir asistente MARÌ",
+    closeAria: "Cerrar asistente MARÌ",
+    closeButtonAria: "Cerrar",
+    title: "Asistente MARÌ",
+    inputPlaceholder: "Escribe una pregunta…",
+    sendAria: "Enviar",
+
+    welcomeText: "¡Hola! Soy el asistente de MARÌ 🍋 Pregúntame sobre productos, ingredientes, formatos, conservación, envíos o pedidos.",
+    welcomeSuggestions: ["¿Qué productos tenéis?", "¿Cómo se conservan los bizcochos Regina?", "¿Cómo hago un pedido?"],
+
+    emptyText: "¡Dime! Puedo ayudarte con productos, ingredientes, formatos, conservación, envíos y pedidos.",
+    fallbackSuggestions: ["¿Qué productos tenéis?", "¿Cómo hago un pedido?", "¿Cuánto cuesta el envío?"],
+
+    capabilitiesText: "Soy el asistente virtual de MARÌ: respondo usando la información real del sitio (productos, ingredientes, formatos, precios, conservación, envíos, descuentos y pedidos). No soy una persona — para todo lo demás te pongo en contacto con nosotros por WhatsApp.",
+    openWhatsAppLabel: "Abrir WhatsApp",
+
+    greetingText: "¡Hola! Soy el asistente de MARÌ 🍋 Puedo ayudarte con productos, ingredientes, formatos, conservación, envíos y pedidos. ¿Qué quieres saber?",
+    greetingSuggestions: ["¿Qué productos tenéis?", "¿Qué ingredientes usáis?", "¿Cómo hago un pedido?"],
+
+    thanksText: "¡De nada! Si tienes más preguntas aquí estoy. ¡Tastalu! 🍋",
+
+    discoverProductLabelPrefix: "Descubre ",
+    discoverIngredientsLabel: "Descubre nuestras materias primas",
+
+    productListIntro: "Estos son nuestros productos:",
+    productListOutro: "Pregúntame por uno en concreto para saber formatos, precio y conservación.",
+    goToProductsLabel: "Ir a productos",
+
+    ingredientListIntro: "Nuestras materias primas, casi todas sicilianas:",
+
+    conservationText: "La conservación varía según el producto (algunos se conservan a temperatura ambiente, otros en la nevera). Dime el nombre del producto y te digo cómo conservarlo mejor.",
+    conservationSuggestionPrefix: "¿Cómo se conserva ",
+    conservationSuggestionSuffix: "?",
+
+    sizeText: "Los formatos varían según el producto. Dime qué producto te interesa y te digo los formatos y sabores disponibles.",
+    sizeSuggestionPrefix: "Formatos de ",
+
+    discountTemplate: "Al suscribirte a la newsletter recibes al instante un código de descuento del 10% en tu primer pedido, para introducir en el carrito. Si ya lo tienes, el código es {{CODE}}.",
+    subscribeNewsletterLabel: "Suscríbete a la newsletter",
+
+    shippingTemplate: "Envío gratuito a partir de {{THRESHOLD}} de compra, de lo contrario {{COST}}. Puedes ver el total actualizado directamente en el carrito.",
+
+    priceText: "Los precios aparecen en cada producto y en el carrito (también los encuentras sumados con el envío y el posible descuento). Dime un producto concreto si quieres saber su precio.",
+
+    orderText: "Para pedir: elige los productos en la sección Productos, añádelos al carrito (icono arriba a la derecha) y luego pulsa en \"Ir al pago\". Puedes pagar con WhatsApp, PayPal o tarjeta (Nexi).",
+    writeWhatsAppLabel: "Escríbenos por WhatsApp",
+
+    hoursIntro: "Nuestro horario:",
+
+    locationTemplate: "Nos encuentras en {{ADDRESS}}.",
+    goToContactsLabel: "Ir a contacto",
+
+    horecaText: "Elaboramos productos personalizados para bares, hoteles, restaurantes y negocios Horeca. Cuéntanos tu idea en el formulario dedicado.",
+    goToHorecaLabel: "Ir a MARÌ para Horeca",
+
+    humanText: "¡Claro! Escríbenos directamente por WhatsApp, te responderemos lo antes posible.",
+
+    fallbackText: "No estoy segura de haberlo entendido bien. Puedo ayudarte con productos, ingredientes, formatos, conservación, envíos o pedidos. O escríbenos directamente por WhatsApp.",
+
+    describeProduct: {
+      ingredientPrefix: "Materia prima protagonista: ",
+      sizesPrefix: "Formatos: ",
+      flavorsPrefix: "Sabores disponibles: ",
+      pricePrefix: "Precio orientativo: ",
+      priceUnknown: "Precio a confirmar por WhatsApp.",
+      conservationPrefix: "Conservación: ",
+    },
+
+    describeIngredient: {
+      foundInPrefix: "La encuentras en: ",
+      featuredInPrefix: "Es protagonista en: ",
+    },
+  },
 };
 
 export default es;
