@@ -569,6 +569,81 @@ const en: Dictionary = {
     },
     conservationLabel: "Storage",
   },
+
+  chatbot: {
+    openAria: "Open MARÌ assistant",
+    closeAria: "Close MARÌ assistant",
+    closeButtonAria: "Close",
+    title: "MARÌ Assistant",
+    inputPlaceholder: "Write a question…",
+    sendAria: "Send",
+
+    welcomeText: "Hi! I'm the MARÌ assistant 🍋 Ask me about products, ingredients, sizes, storage, shipping or orders.",
+    welcomeSuggestions: ["What products do you have?", "How are Regina biscuits stored?", "How do I order?"],
+
+    emptyText: "Go ahead! I can help with products, ingredients, sizes, storage, shipping and orders.",
+    fallbackSuggestions: ["What products do you have?", "How do I order?", "How much is shipping?"],
+
+    capabilitiesText: "I'm the MARÌ virtual assistant: I reply using the real information on the site (products, ingredients, sizes, prices, storage, shipping, discounts and orders). I'm not a person — for anything else I'll put you in touch with us on WhatsApp.",
+    openWhatsAppLabel: "Open WhatsApp",
+
+    greetingText: "Hi! I'm the MARÌ assistant 🍋 I can help with products, ingredients, sizes, storage, shipping and orders. What would you like to know?",
+    greetingSuggestions: ["What products do you have?", "What ingredients do you use?", "How do I order?"],
+
+    thanksText: "You're welcome! If you have other questions I'm here. Tastalu! 🍋",
+
+    discoverProductLabelPrefix: "Discover ",
+    discoverIngredientsLabel: "Discover our ingredients",
+
+    productListIntro: "Here are our products:",
+    productListOutro: "Ask me about one in particular for sizes, price and storage.",
+    goToProductsLabel: "Go to products",
+
+    ingredientListIntro: "Our ingredients, almost all Sicilian:",
+
+    conservationText: "Storage varies from product to product (some keep at room temperature, others in the fridge). Tell me the product name and I'll tell you the best way to store it!",
+    conservationSuggestionPrefix: "How do you store ",
+    conservationSuggestionSuffix: "?",
+
+    sizeText: "Sizes vary from product to product. Tell me which product you're interested in and I'll tell you the available sizes and flavours.",
+    sizeSuggestionPrefix: "Sizes of ",
+
+    discountTemplate: "Sign up for the newsletter and you'll instantly get a 10% discount code on your first order, to enter in the cart. If you already have it, the code is {{CODE}}.",
+    subscribeNewsletterLabel: "Sign up for the newsletter",
+
+    shippingTemplate: "Free shipping over {{THRESHOLD}}, otherwise {{COST}}. You can see the updated total directly in the cart.",
+
+    priceText: "Prices are shown on each product and in the cart (you'll also find them added up with shipping and any discount). Tell me a specific product if you want its price.",
+
+    orderText: "To order: choose products in the Products section, add them to the cart (icon top right), then click \"Go to checkout\". You can pay via WhatsApp, PayPal or card (Nexi).",
+    writeWhatsAppLabel: "Write to us on WhatsApp",
+
+    hoursIntro: "Our opening hours:",
+
+    locationTemplate: "You'll find us at {{ADDRESS}}.",
+    goToContactsLabel: "Go to contacts",
+
+    horecaText: "We make custom products for bars, hotels, restaurants and Horeca businesses. Tell us your idea in the dedicated form.",
+    goToHorecaLabel: "Go to MARÌ for Horeca",
+
+    humanText: "Sure! Write to us directly on WhatsApp, we'll reply as soon as possible.",
+
+    fallbackText: "I'm not sure I understood! I can help with products, ingredients, sizes, storage, shipping or orders. Or write to us directly on WhatsApp.",
+
+    describeProduct: {
+      ingredientPrefix: "Star ingredient: ",
+      sizesPrefix: "Sizes: ",
+      flavorsPrefix: "Available flavours: ",
+      pricePrefix: "Indicative price: ",
+      priceUnknown: "Price to be confirmed on WhatsApp.",
+      conservationPrefix: "Storage: ",
+    },
+
+    describeIngredient: {
+      foundInPrefix: "You'll find it in: ",
+      featuredInPrefix: "It's the star ingredient in: ",
+    },
+  },
 };
 
 export default en;
