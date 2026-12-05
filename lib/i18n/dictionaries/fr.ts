@@ -305,6 +305,152 @@ const fr: Dictionary = {
     },
   },
 
+  legal: {
+    backToHome: "← Retour à l'accueil",
+    cookiePolicyLabel: "Politique de cookies",
+    privacyPolicyLabel: "Politique de confidentialité",
+    termsLabel: "Conditions Générales de Vente",
+    privacyNoticeLabel: "politique de confidentialité",
+    privacy: {
+      title: "Politique de confidentialité",
+      lastUpdated: "Dernière mise à jour : 14 septembre 2026",
+      s1: {
+        heading: "1. Responsable du traitement",
+        body: "Le Responsable du traitement des données personnelles collectées via ce site est {{COMPANY}}, dont le siège social est situé {{ADDRESS}} — n° de TVA {{VAT}}. Pour toute demande concernant vos données personnelles, vous pouvez écrire à {{EMAIL}}.",
+      },
+      s2: {
+        heading: "2. Quelles données nous collectons et pourquoi",
+        intro: "Nous ne collectons que les données que vous nous fournissez directement en remplissant un formulaire sur le site. Nous n'utilisons pas de cookies de profilage et ne collectons pas de données de navigation à des fins statistiques ou publicitaires (voir notre {{COOKIE_LINK}}).",
+        items: [
+          { term: "Commandes", body: "nom, prénom, téléphone, adresse de livraison et éventuelles notes, collectés au moment de l'achat pour traiter la commande et organiser la livraison. Base juridique : exécution d'un contrat (art. 6.1.b RGPD)." },
+          { term: "Profil cadeau (facultatif)", body: "si vous choisissez de personnaliser une commande en tant que cadeau : prénom, âge approximatif, ville et un court récit que vous nous laissez, utilisés uniquement pour préparer la personnalisation demandée. Base juridique : consentement, donné en remplissant volontairement le formulaire (art. 6.1.a RGPD)." },
+          { term: "Newsletter", body: "adresse email, collectée pour vous envoyer le code de réduction de bienvenue et, si vous le souhaitez, des communications promotionnelles ultérieures. Base juridique : consentement (art. 6.1.a RGPD) ; vous pouvez le retirer à tout moment via le lien présent dans chaque email ou en nous écrivant." },
+          { term: "Demandes Horeca", body: "nom, localité, type d'activité et message, collectés via le formulaire dédié pour répondre aux demandes de partenariat commercial. Base juridique : mesures précontractuelles à votre demande (art. 6.1.b RGPD)." },
+        ],
+      },
+      s3: {
+        heading: "3. Commandes sur WhatsApp",
+        body: "Si vous finalisez votre commande via le bouton « Commander sur WhatsApp », le récapitulatif de la commande et les informations de livraison que vous avez saisies sont inclus dans un message qui s'ouvre dans votre application WhatsApp : c'est vous qui l'envoyez directement à notre numéro, comme vous le feriez avec n'importe quel autre contact. Ce message reste dans la conversation WhatsApp entre vous et nous, soumise à la politique de confidentialité propre de WhatsApp (WhatsApp Ireland Limited, groupe Meta).",
+      },
+      s4: {
+        heading: "4. À qui nous communiquons vos données",
+        body: "Ce site est publié sous forme de site statique, sans serveur ni base de données propres : nous ne conservons pas vos données sur nos systèmes. Les données que vous envoyez via les formulaires du site (newsletter, profil cadeau, demandes Horeca) sont transmises à notre boîte email via un service externe de transfert de formulaires (formsubmit.co), qui agit comme sous-traitant limité à cette seule activité de transmission. Si vous payez avec PayPal, les données nécessaires à la transaction sont traitées directement par PayPal (Europe) S.à r.l. et Cie, S.C.A., selon sa {{PAYPAL_LINK}} ; nous ne voyons ni ne conservons jamais le numéro de votre carte ou les informations de votre compte PayPal. Nous ne vendons ni ne cédons jamais vos données à des tiers à des fins marketing.\n\nCertains de ces prestataires (formsubmit.co, PayPal, WhatsApp/Meta) peuvent traiter les données également en dehors de l'Espace économique européen ; dans ce cas, le transfert s'effectue sur la base des garanties prévues aux articles 44 et suivants du RGPD (par ex. clauses contractuelles types adoptées par le prestataire).",
+      },
+      s5: {
+        heading: "5. Durée de conservation des données",
+        body: "Les données de livraison (nom, téléphone, adresse, notes) restent enregistrées temporairement dans votre navigateur uniquement le temps du paiement et sont automatiquement supprimées dès l'envoi de la commande. Les données transmises par email via les formulaires du site sont conservées dans notre boîte de réception le temps nécessaire pour traiter la demande ou la commande et, pour les commandes, pendant la durée prévue par les obligations fiscales et comptables applicables. L'inscription à la newsletter reste active jusqu'à ce que vous retiriez votre consentement.",
+      },
+      s6: {
+        heading: "6. Vos droits",
+        body: "En tant que personne concernée, vous pouvez à tout moment demander l'accès à vos données personnelles, leur rectification ou leur suppression, la limitation du traitement, vous opposer au traitement ou en demander la portabilité, en écrivant à {{EMAIL}}. Vous avez également le droit d'introduire une réclamation auprès de l'autorité italienne de protection des données ({{GARANTE_LINK}}) si vous estimez que le traitement enfreint la réglementation applicable.",
+      },
+      s7: {
+        heading: "7. Caractère obligatoire ou facultatif des données",
+        body: "La fourniture des données demandées lors du paiement est nécessaire pour finaliser la commande : sans elles, nous ne pouvons pas expédier les produits. La fourniture de données pour la newsletter, le profil cadeau et les demandes Horeca est en revanche facultative : vous pouvez utiliser le site et effectuer des achats sans les fournir.",
+      },
+      s8: {
+        heading: "8. Sécurité",
+        body: "Le site est servi exclusivement via HTTPS. Nous ne gérons ni ne stockons jamais de données de paiement (numéro de carte, CVV) : celles-ci sont traitées directement par les circuits de paiement (PayPal, et Nexi à l'avenir) selon leurs normes de sécurité, dont le protocole PCI-DSS.",
+      },
+      s9: {
+        heading: "9. Modifications de cette politique",
+        body: "Nous pouvons mettre à jour périodiquement cette politique, par exemple en cas de nouveaux services ou prestataires. La date de la dernière mise à jour est indiquée en haut de la page.",
+      },
+      s10: {
+        heading: "10. Contact",
+        body: "Pour toute question sur cette Politique de confidentialité ou sur le traitement de vos données, écrivez-nous à {{EMAIL}}. Pour les cookies et le stockage local du navigateur, consultez notre {{COOKIE_LINK}}.",
+      },
+    },
+    cookie: {
+      title: "Politique de cookies",
+      lastUpdated: "Dernière mise à jour : 3 septembre 2026",
+      managePreferencesButton: "Gérer les préférences cookies",
+      s1: {
+        heading: "Que sont les cookies",
+        body: "Les cookies sont de petits fichiers texte que les sites visités envoient à l'appareil de l'utilisateur, où ils sont stockés pour être retransmis à ces mêmes sites lors de la visite suivante. Ici, le terme « cookie » désigne aussi, plus largement, d'autres technologies de stockage local telles que le localStorage du navigateur, que ce site utilise pour certaines fonctionnalités.",
+      },
+      s2: {
+        heading: "Cookies techniques (toujours actifs)",
+        intro: "Ce site utilise exclusivement un stockage local (localStorage) strictement nécessaire au fonctionnement de ses fonctionnalités de base, pour lequel la réglementation ne requiert pas le consentement préalable de l'utilisateur :",
+        items: [
+          { term: "Panier", body: "mémorise les produits ajoutés au panier, afin de ne pas les perdre en passant d'une page à l'autre du site." },
+          { term: "Données de livraison et note de commande", body: "pendant le paiement, votre nom, téléphone, adresse et une éventuelle note sont enregistrés temporairement sur votre appareil pour ne pas avoir à les ressaisir si vous revenez en arrière. Ils sont automatiquement supprimés dès l'envoi de la commande (sur WhatsApp ou PayPal)." },
+          { term: "Code de réduction", body: "mémorise un éventuel code de réduction appliqué au panier." },
+          { term: "Préférences du popup newsletter", body: "mémorise si vous avez déjà vu ou fermé le popup d'inscription, afin de ne pas vous le présenter de façon répétée." },
+          { term: "Choix sur les cookies", body: "mémorise les préférences exprimées via la bannière cookies (quelles catégories vous avez acceptées), afin de ne pas les redemander à chaque visite." },
+        ],
+      },
+      s3: {
+        heading: "Cookies statistiques et marketing",
+        body: "Actuellement, ce site n'installe pas de cookies statistiques (ex. analyse du trafic) ni marketing/de profilage, et n'utilise pas de pixels ou scripts tiers à des fins publicitaires. Si nous devions en introduire à l'avenir, nous mettrions à jour cette page et demanderions votre consentement préalable via la bannière cookies, que vous pourrez toujours modifier depuis le bouton « Gérer les préférences cookies » ci-dessus.",
+      },
+      s4: {
+        heading: "Cookies tiers — PayPal",
+        body: "Si vous choisissez de payer avec PayPal, le formulaire de paiement est fourni directement par PayPal et intégré dans la page de paiement : PayPal peut installer ses propres cookies techniques et de sécurité nécessaires pour finaliser le paiement, selon sa {{PAYPAL_LINK}}. Ces cookies ne sont chargés que lorsque vous sélectionnez PayPal comme méthode de paiement, et non pendant la navigation normale du site.",
+      },
+      s5: {
+        heading: "Liens et services externes",
+        body: "Le site comprend des liens vers WhatsApp, Instagram et Facebook : il s'agit de simples liens qui ouvrent les services respectifs dans un nouvel onglet, sans intégrer de widgets ou de contenus de ces plateformes dans les pages, qui n'installent donc pas leurs propres cookies tant que vous ne les visitez pas directement. Le cas de PayPal, décrit ci-dessus, est différent, de même que l'envoi des formulaires (newsletter, demandes Horeca) : étant donné le fonctionnement du site (sans serveur propre), ces formulaires sont transmis via un prestataire externe — détails dans notre {{PRIVACY_LINK}}.",
+      },
+      s6: {
+        heading: "Comment gérer les préférences",
+        body: "Vous pouvez modifier votre choix à tout moment via le bouton « Gérer les préférences cookies » en haut de cette page, ou supprimer les données de navigation enregistrées par le site directement depuis les paramètres de votre navigateur.",
+      },
+      s7: {
+        heading: "Contact",
+        body: "Pour toute question sur cette Politique de cookies, vous pouvez nous écrire à {{EMAIL}}. Pour des informations sur le traitement des données personnelles, consultez notre {{PRIVACY_LINK}}.",
+      },
+    },
+    termini: {
+      title: "Conditions Générales de Vente",
+      lastUpdated: "Dernière mise à jour : 14 septembre 2026",
+      s1: {
+        heading: "1. Objet",
+        body: "Les présentes Conditions Générales de Vente régissent l'achat des produits proposés sur le site MARÌ par des clients consommateurs, conformément au Code de la consommation italien (Codice del Consumo, décret législatif 206/2005) et au décret législatif 70/2003 sur le commerce électronique. En passant une commande, le Client déclare avoir lu et accepté intégralement ces conditions.",
+      },
+      s2: {
+        heading: "2. Le Vendeur",
+        body: "{{COMPANY}}, dont le siège social est situé à {{ADDRESS}} — n° de TVA {{VAT}}. Contact : {{EMAIL}}, {{PHONE}}.",
+      },
+      s3: {
+        heading: "3. Produits",
+        body: "Les produits MARÌ sont fabriqués de manière artisanale : de par leur nature, ils peuvent présenter de légères variations de forme, de couleur et de poids par rapport aux images du site, qui ont une valeur purement illustrative (certaines sont générées par intelligence artificielle). Les produits peuvent contenir des allergènes (notamment fruits à coque, sésame, gluten, œufs, lait) ; pour des informations détaillées sur les ingrédients et allergènes d'un produit spécifique, contactez-nous avant l'achat en cas d'intolérances ou d'allergies. La disponibilité des produits est soumise à vérification au moment de la commande.",
+      },
+      s4: {
+        heading: "4. Prix",
+        body: "Les prix indiqués sur le site sont exprimés en euros et s'entendent TVA comprise. Les frais de livraison sont indiqués séparément avant la confirmation de la commande et s'élèvent à {{SHIPPING_COST}} € par commande, gratuits pour les commandes supérieures à {{FREE_SHIPPING}} €. Nous nous réservons le droit de modifier les prix à tout moment, sans incidence sur le prix déjà appliqué à une commande déjà confirmée.",
+      },
+      s5: {
+        heading: "5. Modalités de paiement",
+        body: "Le paiement peut être effectué par carte de crédit/débit, la transaction étant gérée de manière sécurisée par le circuit Nexi, ou par les autres méthodes éventuellement indiquées lors du paiement. Le débit est effectué à la confirmation de la commande ; aucune donnée de carte de paiement n'est conservée sur nos systèmes.",
+      },
+      s6: {
+        heading: "6. Expédition et livraison",
+        body: "Nous livrons actuellement sur le territoire italien. Les délais de livraison indiqués lors de la commande sont indicatifs et courent à compter de la confirmation de la commande ; d'éventuels retards du transporteur indépendants de notre volonté ne constituent pas un manquement. S'agissant de produits alimentaires périssables, le risque de perte ou d'endommagement est transféré au Client au moment de la livraison du colis, conformément à l'art. 63 du Code de la consommation.",
+      },
+      s7: {
+        heading: "7. Droit de rétractation",
+        body: "Le Code de la consommation reconnaît généralement au consommateur un droit de rétractation de 14 jours pour les achats en ligne. Toutefois, conformément à l'art. 59, alinéa 1, lettre d) du Code de la consommation, ce droit est exclu pour les biens alimentaires périssables ou susceptibles de se détériorer ou de périmer rapidement : les produits de boulangerie MARÌ relèvent de cette catégorie, et le droit de rétractation ne s'applique donc pas aux commandes passées sur le site. Cela n'affecte pas les droits du Client en cas de produit défectueux, endommagé lors de l'expédition ou non conforme à la commande — voir la section « Garantie et réclamations » ci-dessous.",
+      },
+      s8: {
+        heading: "8. Garantie et réclamations",
+        body: "Si un produit arrive endommagé, défectueux ou non conforme à la commande, contactez-nous dans les 48 heures suivant la livraison à {{EMAIL}} ou sur WhatsApp, en joignant si possible une photo du produit et de son emballage. Nous évaluerons le remplacement du produit ou le remboursement, conformément à la garantie légale de conformité prévue par le Code de la consommation.",
+      },
+      s9: {
+        heading: "9. Loi applicable et juridiction compétente",
+        body: "Les présentes conditions sont régies par le droit italien. Pour les clients ayant la qualité de consommateurs, le tribunal exclusivement compétent est celui du lieu de résidence ou de domicile du consommateur, conformément à l'art. 33, alinéa 2, lettre u) du Code de la consommation.\n\nEn cas de litige, le consommateur résidant dans l'UE peut également saisir la plateforme européenne de règlement en ligne des litiges (ODR), disponible à l'adresse {{ODR_LINK}}.",
+      },
+      s10: {
+        heading: "10. Modifications des conditions",
+        body: "Nous nous réservons le droit de mettre à jour périodiquement ces conditions. Chaque commande reste régie par la version des conditions en vigueur au moment où elle a été passée.",
+      },
+      s11: {
+        heading: "11. Contact",
+        body: "Pour toute question sur les commandes, les produits ou ces conditions, écrivez-nous à {{EMAIL}}. Pour le traitement de vos données personnelles, consultez notre {{PRIVACY_LINK}} et notre {{COOKIE_LINK}}.",
+      },
+    },
+  },
+
   checkout: {
     closeAria: "Fermer",
     gift: {

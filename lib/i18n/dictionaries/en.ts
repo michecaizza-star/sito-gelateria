@@ -305,6 +305,152 @@ const en: Dictionary = {
     },
   },
 
+  legal: {
+    backToHome: "← Back to homepage",
+    cookiePolicyLabel: "Cookie Policy",
+    privacyPolicyLabel: "Privacy Policy",
+    termsLabel: "Terms and Conditions of Sale",
+    privacyNoticeLabel: "privacy notice",
+    privacy: {
+      title: "Privacy Policy",
+      lastUpdated: "Last updated: 14 September 2026",
+      s1: {
+        heading: "1. Data Controller",
+        body: "The Data Controller for the personal data collected through this site is {{COMPANY}}, with registered office in {{ADDRESS}} — VAT number {{VAT}}. For any request regarding your personal data, you can write to {{EMAIL}}.",
+      },
+      s2: {
+        heading: "2. What data we collect and why",
+        intro: "We only collect the data you provide us directly by filling in a form on the site. We don't use profiling cookies or collect browsing data for statistical or advertising purposes (see our {{COOKIE_LINK}}).",
+        items: [
+          { term: "Orders", body: "first name, last name, phone number, shipping address and any notes, collected at the time of purchase to fulfil the order and arrange delivery. Legal basis: performance of a contract (Art. 6.1.b GDPR)." },
+          { term: "Gift profile (optional)", body: "if you choose to personalise an order as a gift, your name, approximate age, city and a short story you leave us, used only to prepare the requested personalisation. Legal basis: consent, given by voluntarily filling in the form (Art. 6.1.a GDPR)." },
+          { term: "Newsletter", body: "email address, collected to send you the welcome discount code and, if you wish, further promotional communications. Legal basis: consent (Art. 6.1.a GDPR); you can withdraw it at any time via the link in every email or by writing to us." },
+          { term: "Horeca enquiries", body: "name, location, type of business and message, collected through the dedicated form to respond to business partnership requests. Legal basis: pre-contractual measures at your request (Art. 6.1.b GDPR)." },
+        ],
+      },
+      s3: {
+        heading: "3. Orders on WhatsApp",
+        body: "If you complete your order using the \"Order on WhatsApp\" button, the order summary and the shipping details you entered are included in a message that opens in your WhatsApp app: you send it yourself, directly to our number, just as you would with any other contact. That message stays in the WhatsApp conversation between you and us, subject to WhatsApp's own privacy notice (WhatsApp Ireland Limited, Meta group).",
+      },
+      s4: {
+        heading: "4. Who we share your data with",
+        body: "This site is published as a static site, with no server or database of its own: we don't store your data on our own systems. The data you submit through the site's forms (newsletter, gift profile, Horeca enquiries) is delivered to our email inbox through an external form-forwarding service (formsubmit.co), which acts as a data processor limited to this transmission activity. If you pay with PayPal, the data needed for the transaction is processed directly by PayPal (Europe) S.à r.l. et Cie, S.C.A., according to its {{PAYPAL_LINK}}; we never see or store your card number or PayPal account details. We never sell or share your data with third parties for marketing purposes.\n\nSome of these providers (formsubmit.co, PayPal, WhatsApp/Meta) may process data outside the European Economic Area; in that case, the transfer takes place on the basis of the safeguards provided for in Articles 44 et seq. of the GDPR (e.g. standard contractual clauses adopted by the provider).",
+      },
+      s5: {
+        heading: "5. How long we keep your data",
+        body: "Shipping data (name, phone, address, notes) stays saved temporarily in your browser only for the duration of checkout and is automatically deleted as soon as the order is sent. Data transmitted by email through the site's forms is kept in our mailbox for as long as needed to fulfil the request or order and, for orders, for the period required by applicable tax and accounting obligations. Your newsletter subscription stays active until you withdraw your consent.",
+      },
+      s6: {
+        heading: "6. Your rights",
+        body: "As a data subject you can, at any time, request access to your personal data, its rectification or erasure, restriction of processing, object to processing, or request its portability, by writing to {{EMAIL}}. You also have the right to lodge a complaint with the Italian Data Protection Authority ({{GARANTE_LINK}}) if you believe the processing violates applicable law.",
+      },
+      s7: {
+        heading: "7. Providing your data",
+        body: "Providing the data requested at checkout is necessary to complete the order: without it, we can't ship the products. Providing data for the newsletter, gift profile and Horeca enquiries is instead optional: you can use the site and make purchases without providing it.",
+      },
+      s8: {
+        heading: "8. Security",
+        body: "The site is served exclusively via HTTPS. We never handle or store payment data (card number, CVV): this is processed directly by the payment circuits (PayPal, and Nexi in future) according to their security standards, including the PCI-DSS protocol.",
+      },
+      s9: {
+        heading: "9. Changes to this notice",
+        body: "We may periodically update this notice, for example in case of new services or providers. The date of the last update is shown at the top of the page.",
+      },
+      s10: {
+        heading: "10. Contact",
+        body: "For any question about this Privacy Policy or the processing of your data, write to us at {{EMAIL}}. For cookies and local browser storage, see our {{COOKIE_LINK}}.",
+      },
+    },
+    cookie: {
+      title: "Cookie Policy",
+      lastUpdated: "Last updated: 3 September 2026",
+      managePreferencesButton: "Manage cookie preferences",
+      s1: {
+        heading: "What cookies are",
+        body: "Cookies are small text files that the sites you visit send to your device, where they are stored to be sent back to the same sites on your next visit. Here, the term \"cookie\" is also used more broadly to refer to other local storage technologies such as the browser's localStorage, which this site uses for some features.",
+      },
+      s2: {
+        heading: "Technical cookies (always active)",
+        intro: "This site exclusively uses local storage (localStorage) strictly necessary for its basic features to work, for which the law doesn't require the user's prior consent:",
+        items: [
+          { term: "Cart", body: "stores the products added to the cart, so you don't lose them moving from one page of the site to another." },
+          { term: "Shipping data and order note", body: "during checkout, your name, phone, address and any note are temporarily saved on your device so you don't have to re-enter them if you go back. They are automatically deleted as soon as the order is sent (via WhatsApp or PayPal)." },
+          { term: "Discount code", body: "remembers any discount code applied to the cart." },
+          { term: "Newsletter popup preferences", body: "remembers whether you've already seen or closed the sign-up popup, so it isn't shown to you repeatedly." },
+          { term: "Cookie choice", body: "stores the preferences expressed through the cookie banner (which categories you accepted), so they aren't requested on every visit." },
+        ],
+      },
+      s3: {
+        heading: "Statistical and marketing cookies",
+        body: "At present this site doesn't install statistical cookies (e.g. traffic analysis) or marketing/profiling cookies, and doesn't use third-party pixels or scripts for advertising purposes. If we were to introduce any in future, we'll update this page and ask for your prior consent via the cookie banner, which you can always change using the \"Manage cookie preferences\" button above.",
+      },
+      s4: {
+        heading: "Third-party cookies — PayPal",
+        body: "If you choose to pay with PayPal, the payment form is provided directly by PayPal and embedded in the checkout page: PayPal may set its own technical and security cookies necessary to complete the payment, according to its {{PAYPAL_LINK}}. These cookies are only loaded when you select PayPal as a payment method, not during normal browsing of the site.",
+      },
+      s5: {
+        heading: "Links and external services",
+        body: "The site includes links to WhatsApp, Instagram and Facebook: these are simple links that open the respective services in a new tab, without embedding widgets or content from these platforms in the pages, so they don't set their own cookies unless you visit them directly. The case of PayPal, described above, is different, as is the submission of forms (newsletter, Horeca enquiries): given how the site works (without its own server), these forms are delivered through an external provider — details in our {{PRIVACY_LINK}}.",
+      },
+      s6: {
+        heading: "How to manage your preferences",
+        body: "You can change your choice at any time using the \"Manage cookie preferences\" button at the top of this page, or delete the browsing data saved by the site directly from your browser settings.",
+      },
+      s7: {
+        heading: "Contact",
+        body: "For any question about this Cookie Policy, you can write to us at {{EMAIL}}. For information on the processing of personal data, see our {{PRIVACY_LINK}}.",
+      },
+    },
+    termini: {
+      title: "Terms and Conditions of Sale",
+      lastUpdated: "Last updated: 14 September 2026",
+      s1: {
+        heading: "1. Scope",
+        body: "These General Terms and Conditions of Sale govern the purchase of products offered on the MARÌ website by consumer customers, pursuant to the Italian Consumer Code (Codice del Consumo, Legislative Decree 206/2005) and Legislative Decree 70/2003 on electronic commerce. By placing an order, the Customer declares to have read and fully accepted these terms.",
+      },
+      s2: {
+        heading: "2. The Seller",
+        body: "{{COMPANY}}, with registered office in {{ADDRESS}} — VAT number {{VAT}}. Contact: {{EMAIL}}, {{PHONE}}.",
+      },
+      s3: {
+        heading: "3. Products",
+        body: "MARÌ products are handmade: by their nature, they may show slight variations in shape, colour and weight compared to the images on the site, which are purely illustrative (some are generated with artificial intelligence). Products may contain allergens (including tree nuts, sesame, gluten, eggs, milk); for detailed information on the ingredients and allergens of a specific product, please contact us before purchasing if you have intolerances or allergies. Product availability is subject to confirmation at the time of order.",
+      },
+      s4: {
+        heading: "4. Prices",
+        body: "Prices shown on the site are in Euros and include VAT. Shipping costs are shown separately before the order is confirmed and are {{SHIPPING_COST}} € per order, free for orders over {{FREE_SHIPPING}} €. We reserve the right to change prices at any time, without affecting the price already applied to a confirmed order.",
+      },
+      s5: {
+        heading: "5. Payment methods",
+        body: "Payment can be made by credit/debit card, with the transaction securely handled by the Nexi circuit, or through any other methods indicated at checkout. The charge is made upon order confirmation; no payment card data is stored on our systems.",
+      },
+      s6: {
+        heading: "6. Shipping and delivery",
+        body: "We currently ship within Italy. Delivery times shown when ordering are indicative and run from order confirmation; any courier delays beyond our control don't constitute non-performance. As these are perishable food products, the risk of loss or damage passes to the Customer upon delivery of the parcel, in accordance with Art. 63 of the Italian Consumer Code.",
+      },
+      s7: {
+        heading: "7. Right of withdrawal",
+        body: "The Italian Consumer Code generally grants consumers a 14-day right of withdrawal for online purchases. However, pursuant to Art. 59, paragraph 1, letter d) of the Consumer Code, this right is excluded for perishable goods or goods liable to deteriorate or expire rapidly: MARÌ baked goods fall into this category, so the right of withdrawal doesn't apply to orders placed on the site. This doesn't affect the Customer's rights in the event of a defective, damaged-in-transit or non-conforming product — see the \"Warranty and complaints\" section below.",
+      },
+      s8: {
+        heading: "8. Warranty and complaints",
+        body: "If a product arrives damaged, defective or not matching the order, please contact us within 48 hours of delivery at {{EMAIL}} or on WhatsApp, attaching a photo of the product and packaging where possible. We will consider replacing the product or issuing a refund, in accordance with the legal conformity guarantee under the Italian Consumer Code.",
+      },
+      s9: {
+        heading: "9. Governing law and jurisdiction",
+        body: "These terms are governed by Italian law. For customers acting as consumers, the exclusively competent court is that of the consumer's place of residence or domicile, pursuant to Art. 33, paragraph 2, letter u) of the Italian Consumer Code.\n\nIn the event of a dispute, EU-resident consumers may also turn to the European Online Dispute Resolution (ODR) platform, available at {{ODR_LINK}}.",
+      },
+      s10: {
+        heading: "10. Changes to these terms",
+        body: "We reserve the right to periodically update these terms. Each order remains governed by the version of the terms in force at the time it was placed.",
+      },
+      s11: {
+        heading: "11. Contact",
+        body: "For any question about orders, products or these terms, write to us at {{EMAIL}}. For the processing of your personal data, see our {{PRIVACY_LINK}} and our {{COOKIE_LINK}}.",
+      },
+    },
+  },
+
   checkout: {
     closeAria: "Close",
     gift: {
