@@ -11,8 +11,12 @@ import {
   REOPEN_COOKIE_BANNER_EVENT,
   type CookieConsent,
 } from "@/lib/cookie-consent";
+import { useLocale, LOCALE_CHOSEN_EVENT } from "@/lib/i18n/locale-context";
+
+const LOCALE_CHOSEN_KEY = "mari-locale-chosen";
 
 export function CookieConsentBanner() {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [customizing, setCustomizing] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -20,10 +24,32 @@ export function CookieConsentBanner() {
 
   useEffect(() => {
     const existing = readCookieConsent();
-    if (!existing) {
-      const timer = setTimeout(() => setOpen(true), 900);
-      return () => clearTimeout(timer);
+    if (existing) return;
+
+    // Non si mostra finché la lingua non è stata scelta, per non
+    // sovrapporsi al selettore lingua che ha sempre la precedenza.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function scheduleShow() {
+      timer = setTimeout(() => setOpen(true), 900);
     }
+    try {
+      if (window.localStorage.getItem(LOCALE_CHOSEN_KEY) === "1") {
+        scheduleShow();
+        return;
+      }
+    } catch {
+      scheduleShow();
+      return;
+    }
+    function onLocaleChosen() {
+      window.removeEventListener(LOCALE_CHOSEN_EVENT, onLocaleChosen);
+      scheduleShow();
+    }
+    window.addEventListener(LOCALE_CHOSEN_EVENT, onLocaleChosen);
+    return () => {
+      window.removeEventListener(LOCALE_CHOSEN_EVENT, onLocaleChosen);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -70,14 +96,11 @@ export function CookieConsentBanner() {
             <div className="flex items-start gap-3">
               <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-oro" />
               <div>
-                <p className="font-display text-lg italic text-notte">La tua privacy, prima di tutto</p>
+                <p className="font-display text-lg italic text-notte">{t.cookieBanner.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-testo/70">
-                  Usiamo solo cookie tecnici necessari al funzionamento del sito
-                  (es. carrello). Con il tuo consenso potremmo in futuro usare
-                  anche cookie statistici e di marketing per migliorare
-                  l&apos;esperienza. Puoi leggere i dettagli nella{" "}
+                  {t.cookieBanner.descriptionPre}{" "}
                   <Link href="/cookie" className="underline decoration-oro underline-offset-4">
-                    Cookie Policy
+                    {t.cookieBanner.descriptionLink}
                   </Link>
                   .
                 </p>
@@ -88,12 +111,13 @@ export function CookieConsentBanner() {
               <div className="mt-5 space-y-3 border-t border-notte/10 pt-5">
                 <label className="flex items-center justify-between gap-4 text-sm">
                   <span className="text-testo/70">
-                    Necessari <span className="text-testo/40">(sempre attivi)</span>
+                    {t.cookieBanner.necessaryLabel}{" "}
+                    <span className="text-testo/40">{t.cookieBanner.necessaryNote}</span>
                   </span>
                   <input type="checkbox" checked disabled className="h-4 w-4 accent-notte" />
                 </label>
                 <label className="flex items-center justify-between gap-4 text-sm">
-                  <span className="text-testo/70">Statistici</span>
+                  <span className="text-testo/70">{t.cookieBanner.statisticsLabel}</span>
                   <input
                     type="checkbox"
                     checked={analytics}
@@ -102,7 +126,7 @@ export function CookieConsentBanner() {
                   />
                 </label>
                 <label className="flex items-center justify-between gap-4 text-sm">
-                  <span className="text-testo/70">Marketing</span>
+                  <span className="text-testo/70">{t.cookieBanner.marketingLabel}</span>
                   <input
                     type="checkbox"
                     checked={marketing}
@@ -119,14 +143,14 @@ export function CookieConsentBanner() {
                 onClick={acceptAll}
                 className="rounded-full bg-notte px-5 py-2.5 text-sm font-medium text-avorio transition-colors hover:bg-mari"
               >
-                Accetta tutti
+                {t.cookieBanner.acceptAll}
               </button>
               <button
                 type="button"
                 onClick={rejectAll}
                 className="rounded-full border border-notte/20 px-5 py-2.5 text-sm font-medium text-notte transition-colors hover:border-notte"
               >
-                Rifiuta
+                {t.cookieBanner.rejectAll}
               </button>
               {customizing ? (
                 <button
@@ -137,7 +161,7 @@ export function CookieConsentBanner() {
                     "bg-oro text-notte hover:bg-notte hover:text-avorio"
                   )}
                 >
-                  Salva preferenze
+                  {t.cookieBanner.savePreferences}
                 </button>
               ) : (
                 <button
@@ -145,7 +169,7 @@ export function CookieConsentBanner() {
                   onClick={() => setCustomizing(true)}
                   className="text-sm font-medium text-notte underline decoration-oro underline-offset-4"
                 >
-                  Personalizza
+                  {t.cookieBanner.customize}
                 </button>
               )}
             </div>

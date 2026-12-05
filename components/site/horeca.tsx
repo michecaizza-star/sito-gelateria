@@ -5,10 +5,12 @@ import { Container } from "@/components/site/container";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
 import { HORECA_EMAIL } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function Horeca() {
+  const { t } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -47,45 +49,27 @@ export function Horeca() {
       <Container className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeading
-            eyebrow="MARÌ per Horeca"
-            title="Il tuo prodotto. Fatto da noi."
+            eyebrow={t.horeca.eyebrow}
+            title={t.horeca.title}
             className="mb-8"
           />
           <Reveal delay={0.1} className="max-w-md space-y-5 text-base leading-relaxed text-testo/75">
             <p>
-              Realizziamo{" "}
-              <strong className="font-medium text-notte">
-                dolci, biscotti e specialità artigianali personalizzate
-              </strong>{" "}
-              per bar, hotel, ristoranti, caffetterie e attività che vogliono
-              offrire qualcosa di proprio.
+              <strong className="font-medium text-notte">{t.horeca.p1Strong}</strong>{" "}
+              {t.horeca.p1Rest}
             </p>
+            <p>{t.horeca.p2}</p>
             <p>
-              Partiamo dalle esigenze del locale per creare un prodotto su
-              misura: dalla ricetta al formato, fino alla presentazione e al
-              packaging.
+              {t.horeca.p3Pre}{" "}
+              <strong className="font-medium text-notte">{t.horeca.p3Strong}</strong>
+              {t.horeca.p3Rest}
             </p>
+            <p>{t.horeca.p4}</p>
             <p>
-              Possiamo personalizzare prodotti già presenti nel mondo MARÌ
-              oppure sviluppare{" "}
-              <strong className="font-medium text-notte">referenze dedicate</strong>,
-              pensate esclusivamente per la tua attività.
+              {t.horeca.p5Pre}{" "}
+              <strong className="font-medium text-notte">{t.horeca.p5Strong}</strong>
             </p>
-            <p>
-              Biscotti per accompagnare il caffè, piccola pasticceria,
-              prodotti da colazione, monoporzioni, crostate, specialità
-              siciliane o una ricetta creata insieme.
-            </p>
-            <p>
-              Sempre con la stessa filosofia:{" "}
-              <strong className="font-medium text-notte">
-                lavorazione artigianale e una particolare attenzione alle
-                materie prime siciliane.
-              </strong>
-            </p>
-            <p className="font-display text-xl italic text-notte">
-              Hai in mente un prodotto? Parliamone.
-            </p>
+            <p className="font-display text-xl italic text-notte">{t.horeca.p6}</p>
           </Reveal>
         </div>
 
@@ -93,10 +77,9 @@ export function Horeca() {
           <Reveal delay={0.15} className="rounded-[2rem] bg-sabbia/30 p-8 sm:p-10">
             {status === "sent" ? (
               <div className="flex min-h-[22rem] flex-col items-center justify-center text-center">
-                <p className="font-display text-3xl italic text-notte">Grazie!</p>
+                <p className="font-display text-3xl italic text-notte">{t.horeca.thanksTitle}</p>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-testo/70">
-                  Abbiamo ricevuto la tua richiesta. Ti risponderemo il prima
-                  possibile per parlare del tuo progetto.
+                  {t.horeca.thanksBody}
                 </p>
               </div>
             ) : (
@@ -104,7 +87,7 @@ export function Horeca() {
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <label className="block">
                     <span className="text-xs font-medium uppercase tracking-[0.15em] text-testo/60">
-                      Nome e cognome
+                      {t.horeca.formName}
                     </span>
                     <input
                       type="text"
@@ -115,7 +98,7 @@ export function Horeca() {
                   </label>
                   <label className="block">
                     <span className="text-xs font-medium uppercase tracking-[0.15em] text-testo/60">
-                      Località
+                      {t.horeca.formLocation}
                     </span>
                     <input
                       type="text"
@@ -126,19 +109,19 @@ export function Horeca() {
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="text-xs font-medium uppercase tracking-[0.15em] text-testo/60">
-                      Tipo di attività
+                      {t.horeca.formType}
                     </span>
                     <input
                       type="text"
                       name="attivita"
-                      placeholder="Bar, hotel, ristorante, caffetteria…"
+                      placeholder={t.horeca.formTypePlaceholder}
                       required
                       className="mt-2 w-full border-b border-notte/20 bg-transparent py-2 text-notte outline-none transition-colors placeholder:text-testo/30 focus:border-oro"
                     />
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="text-xs font-medium uppercase tracking-[0.15em] text-testo/60">
-                      Messaggio
+                      {t.horeca.formMessage}
                     </span>
                     <textarea
                       name="messaggio"
@@ -154,13 +137,12 @@ export function Horeca() {
                   disabled={status === "sending"}
                   className="inline-flex items-center gap-2.5 rounded-full bg-notte px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-avorio transition-colors hover:bg-mari disabled:opacity-60"
                 >
-                  {status === "sending" ? "Invio in corso…" : "Richiedi una proposta →"}
+                  {status === "sending" ? t.horeca.submitSending : t.horeca.submitIdle}
                 </button>
 
                 {status === "error" && (
                   <p className="text-sm text-melograno">
-                    Qualcosa è andato storto. Riprova, oppure scrivici
-                    direttamente a{" "}
+                    {t.horeca.errorPre}{" "}
                     <a href={`mailto:${HORECA_EMAIL}`} className="underline">
                       {HORECA_EMAIL}
                     </a>

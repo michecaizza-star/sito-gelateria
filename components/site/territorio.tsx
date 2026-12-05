@@ -1,8 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { Container } from "@/components/site/container";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
-import { territoryTrail } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 function SicilyMap() {
   return (
@@ -28,6 +30,7 @@ function SicilyMap() {
 }
 
 export function Territorio() {
+  const { t } = useLocale();
   return (
     <section
       id="territorio"
@@ -38,18 +41,18 @@ export function Territorio() {
       <Container className="relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <SectionHeading
-            eyebrow="Il territorio"
-            title="Nasciamo qui."
+            eyebrow={t.territorio.eyebrow}
+            title={t.territorio.title}
             tone="light"
             className="mb-8"
           />
 
           <Reveal delay={0.1} className="space-y-1">
-            {territoryTrail.map((step, i) => (
+            {t.territorio.trail.map((step, i) => (
               <div key={step.label} className="flex items-baseline gap-4 py-2">
                 <span className="font-display text-3xl italic text-oro sm:text-4xl">
                   {step.label}
-                  {i < territoryTrail.length - 1 && (
+                  {i < t.territorio.trail.length - 1 && (
                     <span className="mx-3 text-avorio/30">→</span>
                   )}
                 </span>
@@ -59,12 +62,7 @@ export function Territorio() {
           </Reveal>
 
           <Reveal delay={0.2} className="mt-8 max-w-md text-base leading-relaxed text-avorio/70">
-            <p>
-              Da un piccolo paese dell&apos;entroterra agrigentino, lontano
-              dalle rotte turistiche, raccontiamo una Sicilia agricola e
-              produttiva: campagne, terra, persone e lavorazioni che
-              continuano una tradizione lunga quindici anni.
-            </p>
+            <p>{t.territorio.paragraph}</p>
           </Reveal>
 
           <Reveal delay={0.25} className="mt-10">

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "@/components/site/container";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ingredients, type Tone } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 const toneClasses: Record<Tone, string> = {
   mari: "bg-[radial-gradient(circle_at_35%_30%,#2f78b8,45%,#0F4C81_75%,#0A2F52_100%)]",
@@ -21,16 +22,18 @@ const toneClasses: Record<Tone, string> = {
 const lightTones = new Set<Tone>(["sabbia", "avorio"]);
 
 export function MateriePrime() {
+  const { t } = useLocale();
   const [active, setActive] = useState(0);
   const current = ingredients[active];
+  const currentT = t.materiePrime.ingredients[current.slug as keyof typeof t.materiePrime.ingredients];
 
   return (
     <section id="materie-prime" className="bg-notte py-24 text-avorio md:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Le materie prime"
-          title="Tutto parte da qui."
-          description="Prima di cercare lontano, guardiamo intorno a noi."
+          eyebrow={t.materiePrime.eyebrow}
+          title={t.materiePrime.title}
+          description={t.materiePrime.description}
           tone="light"
           className="mb-14"
         />
@@ -51,7 +54,7 @@ export function MateriePrime() {
                   >
                     <Image
                       src={current.image}
-                      alt={current.name}
+                      alt={currentT.name}
                       fill
                       sizes="(min-width: 1024px) 40vw, 90vw"
                       className="object-cover"
@@ -69,7 +72,7 @@ export function MateriePrime() {
                     <span
                       className={`absolute left-7 top-7 font-display text-8xl italic ${lightTones.has(current.tone) ? "text-notte/15" : "text-avorio/20"}`}
                     >
-                      {current.name.charAt(0)}
+                      {currentT.name.charAt(0)}
                     </span>
                   </motion.div>
                 )}
@@ -88,18 +91,18 @@ export function MateriePrime() {
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
                 <p className="text-xs font-medium uppercase tracking-[0.3em] text-oro">
-                  {current.origin}
+                  {currentT.origin}
                 </p>
                 <h3 className="mt-3 font-display text-4xl italic sm:text-5xl">
-                  {current.name}
+                  {currentT.name}
                 </h3>
                 <p className="mt-5 max-w-lg text-base leading-relaxed text-avorio/75 sm:text-lg">
-                  {current.story}
+                  {currentT.story}
                 </p>
-                {current.usedIn && (
+                {currentT.usedIn && (
                   <p className="mt-6 text-sm text-avorio/60">
-                    La trovi in{" "}
-                    <span className="font-medium text-oro">→ {current.usedIn}</span>
+                    {t.materiePrime.usedInPrefix}{" "}
+                    <span className="font-medium text-oro">→ {currentT.usedIn}</span>
                   </p>
                 )}
               </motion.div>
@@ -118,7 +121,7 @@ export function MateriePrime() {
                       : "border-avorio/25 text-avorio/70 hover:border-avorio/60 hover:text-avorio"
                   )}
                 >
-                  {ing.name}
+                  {t.materiePrime.ingredients[ing.slug as keyof typeof t.materiePrime.ingredients].name}
                 </button>
               ))}
             </div>

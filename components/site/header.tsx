@@ -5,16 +5,18 @@ import Link from "next/link";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/logo";
-import { navLinks, waLink } from "@/lib/site-content";
+import { LanguageSwitcher } from "@/components/site/language-switcher";
+import { waLink } from "@/lib/site-content";
 import { useCart } from "@/lib/cart-context";
+import { useLocale } from "@/lib/i18n/locale-context";
 
-function CartTrigger({ tone }: { tone: "light" | "dark" }) {
+function CartTrigger({ tone, label }: { tone: "light" | "dark"; label: string }) {
   const { open, totalCount } = useCart();
   return (
     <button
       type="button"
       onClick={open}
-      aria-label="Apri carrello"
+      aria-label={label}
       className={cn(
         "relative flex h-9 w-9 items-center justify-center",
         tone === "dark" ? "text-notte" : "text-avorio"
@@ -31,6 +33,7 @@ function CartTrigger({ tone }: { tone: "light" | "dark" }) {
 }
 
 export function Header({ solid = false }: { solid?: boolean }) {
+  const { t } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -68,7 +71,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex">
-          {navLinks.map((link) => (
+          {t.nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -83,7 +86,8 @@ export function Header({ solid = false }: { solid?: boolean }) {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <CartTrigger tone={light ? "light" : "dark"} />
+          <LanguageSwitcher tone={light ? "light" : "dark"} />
+          <CartTrigger tone={light ? "light" : "dark"} label={t.nav.openCart} />
           <a
             href={waLink()}
             target="_blank"
@@ -95,16 +99,17 @@ export function Header({ solid = false }: { solid?: boolean }) {
                 : "bg-notte text-avorio hover:bg-mari"
             )}
           >
-            Tastalu — Ordina
+            {t.nav.cta}
           </a>
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <CartTrigger tone={mobileLight ? "light" : "dark"} />
+          <LanguageSwitcher tone={mobileLight ? "light" : "dark"} />
+          <CartTrigger tone={mobileLight ? "light" : "dark"} label={t.nav.openCart} />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Chiudi menu" : "Apri menu"}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             className={cn(mobileLight ? "text-avorio" : "text-notte")}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -115,7 +120,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
       {open && (
         <div className="border-t border-notte/10 bg-avorio px-6 py-6 lg:hidden">
           <nav className="flex flex-col gap-5">
-            {navLinks.map((link) => (
+            {t.nav.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -132,7 +137,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-notte px-5 py-3 text-center font-display text-sm italic text-avorio"
             >
-              Tastalu — Ordina
+              {t.nav.cta}
             </a>
           </nav>
         </div>
