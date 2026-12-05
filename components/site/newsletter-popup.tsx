@@ -5,12 +5,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Logo } from "@/components/site/logo";
 import { NewsletterForm } from "@/components/site/newsletter-form";
+import { useLocale, LOCALE_CHOSEN_EVENT } from "@/lib/i18n/locale-context";
 
 const SUBSCRIBED_KEY = "mari-newsletter-subscribed";
 const DISMISSED_AT_KEY = "mari-newsletter-dismissed-at";
+const LOCALE_CHOSEN_KEY = "mari-locale-chosen";
 const RESHOW_AFTER_MS = 7 * 24 * 60 * 60 * 1000; // 7 giorni
 
 export function NewsletterPopup() {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -29,8 +32,31 @@ export function NewsletterPopup() {
     }
     if (!shouldShow) return;
 
-    const timer = setTimeout(() => setOpen(true), 1400);
-    return () => clearTimeout(timer);
+    // Non si mostra finché la lingua non è stata scelta (o non era già
+    // stata scelta in una visita precedente), per non sovrapporsi al
+    // selettore lingua che ha sempre la precedenza al primo ingresso.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function scheduleShow() {
+      timer = setTimeout(() => setOpen(true), 1400);
+    }
+    try {
+      if (window.localStorage.getItem(LOCALE_CHOSEN_KEY) === "1") {
+        scheduleShow();
+        return;
+      }
+    } catch {
+      scheduleShow();
+      return;
+    }
+    function onLocaleChosen() {
+      window.removeEventListener(LOCALE_CHOSEN_EVENT, onLocaleChosen);
+      scheduleShow();
+    }
+    window.addEventListener(LOCALE_CHOSEN_EVENT, onLocaleChosen);
+    return () => {
+      window.removeEventListener(LOCALE_CHOSEN_EVENT, onLocaleChosen);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   function markSubscribed() {
@@ -80,20 +106,19 @@ export function NewsletterPopup() {
             <Logo size={56} className="mx-auto" />
 
             <p className="mt-6 text-xs font-medium uppercase tracking-[0.25em] text-oro">
-              Benvenuta/o su MARÌ
+              {t.languagePicker.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl italic text-notte">
-              Il 10% sul tuo primo ordine.
+              {t.newsletter.title}
             </h2>
             <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-testo/70">
-              Iscriviti alla newsletter e ricevi subito via email il codice
-              sconto per il tuo primo ordine da MARÌ.
+              {t.newsletter.subtitlePopup}
             </p>
 
             <NewsletterForm onSubscribed={markSubscribed} />
 
             <p className="mt-4 text-xs text-testo/40">
-              Nessuno spam, puoi disiscriverti quando vuoi.
+              {t.newsletter.disclaimerPopup}
             </p>
           </motion.div>
         </>

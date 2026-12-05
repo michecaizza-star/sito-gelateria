@@ -1,12 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { Container } from "@/components/site/container";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
-import { contactInfo, openingHours, waLink, CUSTOMER_SUPPORT_EMAIL } from "@/lib/site-content";
+import { contactInfo, waLink, CUSTOMER_SUPPORT_EMAIL } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 export function Contact() {
+  const { t } = useLocale();
   const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     contactInfo.mapsQuery
   )}`;
@@ -20,7 +24,7 @@ export function Contact() {
 
       <Container className="relative">
         <SectionHeading
-          eyebrow="Contatti"
+          eyebrow={t.contact.eyebrow}
           title="MARÌ"
           tone="light"
           description={`${contactInfo.addressLine1} — ${contactInfo.addressLine2}`}
@@ -34,7 +38,7 @@ export function Contact() {
                 <div className="flex gap-4">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-oro" />
                   <div>
-                    <p className="text-sm font-medium">Indirizzo</p>
+                    <p className="text-sm font-medium">{t.contact.addressLabel}</p>
                     <a
                       href={directionsHref}
                       target="_blank"
@@ -50,7 +54,7 @@ export function Contact() {
                 <div className="flex gap-4">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-oro" />
                   <div>
-                    <p className="text-sm font-medium">Telefono / WhatsApp</p>
+                    <p className="text-sm font-medium">{t.contact.phoneLabel}</p>
                     <a
                       href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}
                       className="mt-1 block text-sm text-avorio/75 hover:text-avorio"
@@ -63,7 +67,7 @@ export function Contact() {
                 <div className="flex gap-4">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-oro" />
                   <div>
-                    <p className="text-sm font-medium">Email — info e richieste</p>
+                    <p className="text-sm font-medium">{t.contact.emailInfoLabel}</p>
                     <a
                       href={`mailto:${contactInfo.email}`}
                       className="mt-1 block text-sm text-avorio/75 hover:text-avorio"
@@ -71,7 +75,7 @@ export function Contact() {
                       {contactInfo.email}
                     </a>
                     <p className="mt-0.5 text-xs text-avorio/50">
-                      Domande generali, collaborazioni Horeca, newsletter.
+                      {t.contact.emailInfoNote}
                     </p>
                   </div>
                 </div>
@@ -79,7 +83,7 @@ export function Contact() {
                 <div className="flex gap-4">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-oro" />
                   <div>
-                    <p className="text-sm font-medium">Email — assistenza clienti</p>
+                    <p className="text-sm font-medium">{t.contact.emailSupportLabel}</p>
                     <a
                       href={`mailto:${CUSTOMER_SUPPORT_EMAIL}`}
                       className="mt-1 block text-sm text-avorio/75 hover:text-avorio"
@@ -87,7 +91,7 @@ export function Contact() {
                       {CUSTOMER_SUPPORT_EMAIL}
                     </a>
                     <p className="mt-0.5 text-xs text-avorio/50">
-                      Per chi ha già effettuato un ordine.
+                      {t.contact.emailSupportNote}
                     </p>
                   </div>
                 </div>
@@ -117,10 +121,10 @@ export function Contact() {
               <div className="bg-mari px-8 py-9">
                 <div className="mb-5 flex items-center gap-3">
                   <Clock className="h-5 w-5 text-oro" />
-                  <p className="text-sm font-medium">Orari di apertura</p>
+                  <p className="text-sm font-medium">{t.contact.hoursLabel}</p>
                 </div>
                 <ul className="space-y-3.5">
-                  {openingHours.map((slot) => (
+                  {t.contact.openingHours.map((slot) => (
                     <li
                       key={slot.day}
                       className="flex items-baseline justify-between border-b border-avorio/10 pb-3 text-sm"
@@ -140,7 +144,7 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-oro py-4 text-sm font-semibold uppercase tracking-wide text-notte transition-colors hover:bg-avorio sm:w-auto sm:px-8"
               >
-                Ordina su WhatsApp →
+                {t.contact.orderWhatsApp}
                 <MessageCircle className="h-4 w-4" />
               </a>
             </Reveal>

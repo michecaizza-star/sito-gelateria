@@ -5,10 +5,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
+  const { t } = useLocale();
   return (
     <section
       id="top"
@@ -47,7 +49,7 @@ export function Hero() {
           transition={{ duration: 0.7, ease }}
           className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-oro"
         >
-          Campobello di Licata · Sicilia
+          {t.hero.kicker}
         </motion.p>
 
         <h1 className="font-display text-[15vw] leading-[0.85] tracking-tight whitespace-nowrap sm:text-[13vw] md:text-[11vw] lg:text-[9rem]">
@@ -70,7 +72,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.5, ease }}
           className="mt-1 font-display text-3xl italic text-oro sm:text-4xl"
         >
-          Tastalu.
+          {t.hero.claim}
         </motion.p>
 
         <motion.p
@@ -79,7 +81,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.65, ease }}
           className="mt-6 max-w-md text-base leading-relaxed text-avorio/85 sm:text-lg"
         >
-          Prodotti artigianali. Materie prime siciliane. Solo Sicilia.
+          {t.hero.tagline}
         </motion.p>
 
         <motion.div
@@ -94,7 +96,7 @@ export function Hero() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2.5 rounded-full bg-oro py-3.5 pl-6 pr-3.5 text-sm font-medium text-notte transition-all hover:gap-4"
           >
-            Ordina su WhatsApp
+            {t.hero.ctaWhatsApp}
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-notte text-avorio transition-transform group-hover:scale-110">
               <MessageCircle className="h-4 w-4" />
             </span>
@@ -103,7 +105,7 @@ export function Hero() {
             href="/#storia"
             className="inline-flex items-center gap-2 rounded-full border border-avorio/30 px-6 py-3.5 text-sm font-medium text-avorio transition-colors hover:border-avorio/70"
           >
-            Scopri MARÌ
+            {t.hero.ctaDiscover}
           </Link>
         </motion.div>
 
@@ -113,13 +115,13 @@ export function Hero() {
           transition={{ duration: 1, delay: 1.2 }}
           className="mt-10 max-w-[calc(100%-6rem)] text-[11px] text-avorio/45 sm:max-w-none"
         >
-          Immagini generate con intelligenza artificiale, a scopo illustrativo.
+          {t.common.aiDisclosureImages}
         </motion.p>
       </div>
 
       <motion.a
         href="/#tastalu"
-        aria-label="Scorri per scoprire di più"
+        aria-label={t.hero.scrollAria}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.4 }}

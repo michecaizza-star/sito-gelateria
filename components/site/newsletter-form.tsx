@@ -2,10 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { NEWSLETTER_EMAIL, NEWSLETTER_DISCOUNT_CODE } from "@/lib/site-content";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function NewsletterForm({ onSubscribed }: { onSubscribed?: () => void }) {
+  const { t } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -17,7 +19,7 @@ export function NewsletterForm({ onSubscribed }: { onSubscribed?: () => void }) 
     const payload = {
       _subject: "Nuova iscrizione newsletter MARÌ",
       Email: email,
-      _autoresponse: `Ciao!\n\nGrazie per esserti iscritta/o alla newsletter MARÌ.\n\nEcco il tuo codice sconto del 10% sul primo ordine:\n\n${NEWSLETTER_DISCOUNT_CODE}\n\nMenzionalo quando ci scrivi su WhatsApp per ordinare e te lo applichiamo subito.\n\nTastalu 🍋\nMARÌ — Solo Sicilia`,
+      _autoresponse: t.newsletter.autoresponseTemplate.replace("{{CODE}}", NEWSLETTER_DISCOUNT_CODE),
       _template: "table",
     };
 
@@ -43,7 +45,7 @@ export function NewsletterForm({ onSubscribed }: { onSubscribed?: () => void }) 
   if (status === "sent") {
     return (
       <p className="mt-8 font-display text-xl italic text-notte">
-        Grazie! Controlla la tua email — il codice sconto è in arrivo. 🍋
+        {t.newsletter.thanks}
       </p>
     );
   }
@@ -58,7 +60,7 @@ export function NewsletterForm({ onSubscribed }: { onSubscribed?: () => void }) 
           type="email"
           name="email"
           required
-          placeholder="La tua email"
+          placeholder={t.newsletter.emailPlaceholder}
           className="w-full flex-1 rounded-full border border-notte/20 bg-avorio px-5 py-3 text-sm text-notte outline-none transition-colors placeholder:text-testo/40 focus:border-oro"
         />
         <button
@@ -66,13 +68,13 @@ export function NewsletterForm({ onSubscribed }: { onSubscribed?: () => void }) 
           disabled={status === "sending"}
           className="whitespace-nowrap rounded-full bg-notte px-6 py-3 text-sm font-semibold text-avorio transition-colors hover:bg-mari disabled:opacity-60"
         >
-          {status === "sending" ? "Invio…" : "Iscrivimi"}
+          {status === "sending" ? t.newsletter.submitSending : t.newsletter.submitIdle}
         </button>
       </form>
 
       {status === "error" && (
         <p className="mt-4 text-sm text-melograno">
-          Qualcosa è andato storto. Riprova più tardi.
+          {t.newsletter.error}
         </p>
       )}
     </>
