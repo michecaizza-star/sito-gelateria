@@ -8,6 +8,7 @@ import { waLink, GIFT_PROFILE_EMAIL, ORDER_NOTIFICATION_EMAIL } from "@/lib/site
 import { PAYPAL_CLIENT_ID, NEXI_PAYMENT_LINK_URL, ORDER_LOG_WEBHOOK_URL } from "@/lib/payments-config";
 import { loadComuni, extractProvince, type Comune } from "@/lib/comuni";
 import { Combobox, type ComboboxOption } from "@/components/site/combobox";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 interface GiftData {
   nome: string;
@@ -36,6 +37,7 @@ export function CheckoutModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useLocale();
   const {
     items,
     subtotal,
@@ -299,9 +301,7 @@ export function CheckoutModal({
   function handleCardCheckout() {
     setCardError(null);
     if (!NEXI_PAYMENT_LINK_URL) {
-      setCardError(
-        "Il pagamento con carta non è ancora configurato su questo sito. Completa l'ordine su WhatsApp nel frattempo."
-      );
+      setCardError(t.checkout.choose.cardTooltip);
       return;
     }
     window.open(NEXI_PAYMENT_LINK_URL, "_blank", "noopener,noreferrer");
@@ -357,7 +357,7 @@ export function CheckoutModal({
             <button
               type="button"
               onClick={handleClose}
-              aria-label="Chiudi"
+              aria-label={t.checkout.closeAria}
               className="absolute right-5 top-5 text-testo/50 hover:text-notte"
             >
               <X className="h-5 w-5" />
@@ -366,18 +366,16 @@ export function CheckoutModal({
             {method === "gift" ? (
               <div className="max-h-[80vh] overflow-y-auto py-2 text-left">
                 <p className="text-center font-display text-2xl italic text-notte">
-                  Un piccolo regalo, solo per te
+                  {t.checkout.gift.title}
                 </p>
                 <p className="mx-auto mt-2 max-w-sm text-center text-xs leading-relaxed text-testo/60">
-                  Prima di procedere al pagamento, se vuoi raccontaci
-                  qualcosa di te: prepareremo una sorpresa pensata apposta,
-                  da consegnarti insieme al tuo ordine. Campo facoltativo.
+                  {t.checkout.gift.subtitle}
                 </p>
                 <form onSubmit={handleGiftFormSubmit} className="mt-5 space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <label className="block">
                       <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                        Nome
+                        {t.checkout.gift.nameLabel}
                       </span>
                       <input
                         type="text"
@@ -388,7 +386,7 @@ export function CheckoutModal({
                     </label>
                     <label className="block">
                       <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                        Cognome
+                        {t.checkout.gift.surnameLabel}
                       </span>
                       <input
                         type="text"
@@ -399,7 +397,7 @@ export function CheckoutModal({
                     </label>
                     <label className="block">
                       <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                        Età
+                        {t.checkout.gift.ageLabel}
                       </span>
                       <input
                         type="number"
@@ -411,17 +409,17 @@ export function CheckoutModal({
                       />
                     </label>
                     <Combobox
-                      label="Dove vivi"
+                      label={t.checkout.gift.whereLabel}
                       options={allCityOptions}
                       value={giftData.dove}
                       onSelect={(o) => setGiftData((prev) => ({ ...prev, dove: o.value }))}
-                      placeholder={comuni.length ? "Inizia a scrivere…" : "Caricamento…"}
+                      placeholder={comuni.length ? t.checkout.comboboxTypePlaceholder : t.checkout.comboboxLoading}
                       disabled={comuni.length === 0}
                     />
                   </div>
                   <label className="block">
                     <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                      Raccontaci qualcosa di te
+                      {t.checkout.gift.tellUsLabel}
                     </span>
                     <textarea
                       value={giftData.racconto}
@@ -436,14 +434,14 @@ export function CheckoutModal({
                       type="submit"
                       className="rounded-full bg-pistacchio px-5 py-2.5 text-xs font-semibold text-notte transition-colors hover:opacity-90"
                     >
-                      Continua →
+                      {t.checkout.gift.continueButton}
                     </button>
                     <button
                       type="button"
                       onClick={() => setMethod("shipping")}
                       className="text-xs text-testo/50 underline"
                     >
-                      Salta questo passaggio
+                      {t.checkout.gift.skipButton}
                     </button>
                   </div>
                 </form>
@@ -451,17 +449,16 @@ export function CheckoutModal({
             ) : method === "shipping" ? (
               <div className="max-h-[80vh] overflow-y-auto py-2 text-left">
                 <p className="text-center font-display text-2xl italic text-notte">
-                  Dove consegniamo il tuo ordine?
+                  {t.checkout.shipping.title}
                 </p>
                 <p className="mx-auto mt-2 max-w-sm text-center text-xs leading-relaxed text-testo/60">
-                  Ci servono questi dati per organizzare la consegna. Li
-                  ricorderemo per i tuoi prossimi ordini.
+                  {t.checkout.shipping.subtitle}
                 </p>
                 <form onSubmit={handleShippingSubmit} className="mt-5 space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <label className="block">
                       <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                        Nome
+                        {t.checkout.shipping.nameLabel}
                       </span>
                       <input
                         type="text"
@@ -473,7 +470,7 @@ export function CheckoutModal({
                     </label>
                     <label className="block">
                       <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                        Cognome
+                        {t.checkout.shipping.surnameLabel}
                       </span>
                       <input
                         type="text"
@@ -486,7 +483,7 @@ export function CheckoutModal({
                   </div>
                   <label className="block">
                     <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                      Telefono
+                      {t.checkout.shipping.phoneLabel}
                     </span>
                     <input
                       type="tel"
@@ -498,7 +495,7 @@ export function CheckoutModal({
                   </label>
                   <label className="block">
                     <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                      Indirizzo (via e civico)
+                      {t.checkout.shipping.addressLabel}
                     </span>
                     <input
                       type="text"
@@ -509,51 +506,51 @@ export function CheckoutModal({
                     />
                   </label>
                   <Combobox
-                    label="Città"
+                    label={t.checkout.shipping.cityLabel}
                     options={cityOptions}
                     value={shipping.citta}
                     onSelect={handleSelectCity}
-                    placeholder={comuni.length ? "Inizia a scrivere…" : "Caricamento…"}
+                    placeholder={comuni.length ? t.checkout.comboboxTypePlaceholder : t.checkout.comboboxLoading}
                     disabled={comuni.length === 0}
                     required
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <Combobox
-                      label="Provincia"
+                      label={t.checkout.shipping.provinceLabel}
                       options={provinceOptions}
                       value={provinciaDisplayValue}
                       onSelect={handleSelectProvincia}
-                      placeholder={comuni.length ? "Inizia a scrivere…" : "Caricamento…"}
+                      placeholder={comuni.length ? t.checkout.comboboxTypePlaceholder : t.checkout.comboboxLoading}
                       disabled={comuni.length === 0}
                       required
                     />
                     <Combobox
-                      label="CAP"
+                      label={t.checkout.shipping.capLabel}
                       options={capOptions}
                       value={shipping.cap}
                       onSelect={(o) => updateShipping({ cap: o.value })}
-                      placeholder="Inizia a scrivere…"
+                      placeholder={t.checkout.comboboxTypePlaceholder}
                       disabled={capOptions.length === 0}
-                      disabledHint="Seleziona prima la città"
+                      disabledHint={t.checkout.shipping.capDisabledHint}
                       required
                     />
                   </div>
                   <label className="block">
                     <span className="text-xs font-medium uppercase tracking-[0.1em] text-testo/50">
-                      Info aggiuntive per la consegna (facoltativo)
+                      {t.checkout.shipping.deliveryInfoLabel}
                     </span>
                     <textarea
                       value={shipping.infoConsegna}
                       onChange={(e) => updateShipping({ infoConsegna: e.target.value })}
                       rows={2}
-                      placeholder="Es. citofono, piano, punto di riferimento…"
+                      placeholder={t.checkout.shipping.deliveryInfoPlaceholder}
                       className="mt-1.5 w-full resize-none border-b border-notte/20 bg-transparent py-1.5 text-sm text-notte outline-none focus:border-oro"
                     />
                   </label>
 
                   {shippingTouched && !isShippingComplete(shipping) && (
                     <p className="text-xs text-melograno">
-                      Compila tutti i campi (tranne le info aggiuntive, facoltative).
+                      {t.checkout.shipping.incompleteError}
                     </p>
                   )}
 
@@ -561,35 +558,34 @@ export function CheckoutModal({
                     type="submit"
                     className="w-full rounded-full bg-notte py-3 text-sm font-semibold text-avorio transition-colors hover:bg-mari"
                   >
-                    Continua →
+                    {t.checkout.shipping.continueButton}
                   </button>
                 </form>
               </div>
             ) : method === "done" ? (
               <div className="py-6 text-center">
-                <p className="font-display text-3xl italic text-notte">Grazie!</p>
+                <p className="font-display text-3xl italic text-notte">{t.checkout.done.title}</p>
                 <p className="mt-3 text-sm leading-relaxed text-testo/70">
-                  Il tuo ordine è stato inviato. Ti risponderemo al più presto
-                  — Tastalu.
+                  {t.checkout.done.body}
                 </p>
                 <button
                   type="button"
                   onClick={handleClose}
                   className="mt-6 rounded-full bg-notte px-6 py-3 text-sm font-medium text-avorio"
                 >
-                  Chiudi
+                  {t.checkout.done.closeButton}
                 </button>
               </div>
             ) : (
               <>
                 <p className="font-display text-2xl italic text-notte">
-                  Come vuoi completare l&apos;ordine?
+                  {t.checkout.choose.title}
                 </p>
                 <p className="mt-2 text-sm text-testo/60">
-                  Totale:{" "}
+                  {t.checkout.choose.totalLabel}{" "}
                   <span className="font-medium text-notte">
                     {totalPrice == null
-                      ? "da confermare"
+                      ? t.checkout.choose.totalTBD
                       : totalPrice.toLocaleString("it-IT", {
                           style: "currency",
                           currency: "EUR",
@@ -607,23 +603,23 @@ export function CheckoutModal({
                         className="mt-0.5 h-4 w-4 shrink-0 accent-notte"
                       />
                       <span>
-                        Ho letto e accetto i{" "}
+                        {t.checkout.choose.termsPrefix}{" "}
                         <a
                           href="/termini-vendita"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="underline decoration-oro underline-offset-4"
                         >
-                          Termini e Condizioni di Vendita
+                          {t.checkout.choose.termsLink}
                         </a>{" "}
-                        e la{" "}
+                        {t.checkout.choose.termsAnd}{" "}
                         <a
                           href="/privacy"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="underline decoration-oro underline-offset-4"
                         >
-                          Privacy Policy
+                          {t.checkout.choose.privacyLink}
                         </a>
                         .
                       </span>
@@ -636,7 +632,7 @@ export function CheckoutModal({
                       className="flex w-full items-center justify-center gap-2.5 rounded-full bg-pistacchio py-3.5 text-sm font-semibold text-notte transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      Ordina su WhatsApp
+                      {t.checkout.choose.whatsappButton}
                     </button>
                     <button
                       type="button"
@@ -644,7 +640,7 @@ export function CheckoutModal({
                       disabled={totalPrice == null || !acceptedTerms}
                       className="flex w-full items-center justify-center gap-2.5 rounded-full border border-notte/20 py-3.5 text-sm font-semibold text-notte transition-colors hover:border-notte disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      Paga con PayPal
+                      {t.checkout.choose.paypalButton}
                     </button>
                     <button
                       type="button"
@@ -653,20 +649,19 @@ export function CheckoutModal({
                       title={
                         NEXI_PAYMENT_LINK_URL
                           ? undefined
-                          : "Pagamento con carta non ancora attivo: usa WhatsApp o PayPal nel frattempo."
+                          : t.checkout.choose.cardTooltip
                       }
                       className="flex w-full items-center justify-center gap-2.5 rounded-full border border-notte/20 py-3.5 text-sm font-semibold text-notte transition-colors hover:border-notte disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <CreditCard className="h-4 w-4" />
                       {NEXI_PAYMENT_LINK_URL
-                        ? "Paga con carta — pagamento sicuro Nexi"
-                        : "Paga con carta — presto disponibile"}
+                        ? t.checkout.choose.cardButtonActive
+                        : t.checkout.choose.cardButtonInactive}
                       <Lock className="h-3.5 w-3.5 text-testo/40" />
                     </button>
                     {totalPrice == null && (
                       <p className="text-center text-xs text-testo/50">
-                        Il pagamento online richiede prezzi confermati per
-                        tutti i prodotti nel carrello.
+                        {t.checkout.choose.onlinePaymentNote}
                       </p>
                     )}
                     {cardError && (
@@ -683,7 +678,7 @@ export function CheckoutModal({
                       onClick={() => setMethod("choose")}
                       className="mt-4 text-xs text-testo/50 underline"
                     >
-                      ← Scegli un altro metodo
+                      {t.checkout.choose.backButton}
                     </button>
                   </div>
                 )}
