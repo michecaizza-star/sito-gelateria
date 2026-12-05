@@ -6,6 +6,7 @@ import { Bot, MessageCircle } from "lucide-react";
 import { useChatbot } from "@/lib/chatbot-context";
 import { waLink } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/i18n/locale-context";
 
 export function AskInfoLink({
   productName,
@@ -14,6 +15,7 @@ export function AskInfoLink({
   productName: string;
   className?: string;
 }) {
+  const { t } = useLocale();
   const { openChatbot } = useChatbot();
   const [open, setOpen] = useState(false);
 
@@ -27,7 +29,7 @@ export function AskInfoLink({
           className
         )}
       >
-        Chiedi info
+        {t.askInfo.linkLabel}
         <span className="transition-transform group-hover/link:translate-x-1">→</span>
       </button>
 
@@ -43,7 +45,7 @@ export function AskInfoLink({
               className="absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-notte/10 bg-avorio shadow-xl"
             >
               <p className="px-4 pt-3 text-xs font-medium uppercase tracking-[0.15em] text-testo/40">
-                Come vuoi chiedere?
+                {t.askInfo.howTitle}
               </p>
               <button
                 type="button"
@@ -54,7 +56,7 @@ export function AskInfoLink({
                 className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-notte transition-colors hover:bg-sabbia/40"
               >
                 <Bot className="h-4 w-4 shrink-0 text-oro" />
-                Scrivi al nostro assistente
+                {t.askInfo.chatbotOption}
               </button>
               <a
                 href={waLink(`Ciao MARÌ! Vorrei sapere di più su ${productName}`)}
@@ -64,7 +66,7 @@ export function AskInfoLink({
                 className="flex w-full items-center gap-3 border-t border-notte/10 px-4 py-3 text-left text-sm text-notte transition-colors hover:bg-sabbia/40"
               >
                 <MessageCircle className="h-4 w-4 shrink-0 text-oro" />
-                Scrivi su WhatsApp
+                {t.askInfo.whatsappOption}
               </a>
             </motion.div>
           </>

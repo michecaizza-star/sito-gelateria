@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
 import { AddToCart } from "@/components/site/add-to-cart";
 import { AskInfoLink } from "@/components/site/ask-info-link";
-import { products, comingSoon, type Product } from "@/lib/site-content";
+import { products, type Product } from "@/lib/site-content";
 import { useLocale } from "@/lib/i18n/locale-context";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -206,7 +206,7 @@ export function Products() {
             {dict.comingSoonLabel}
           </p>
           <p className="font-display text-xl italic text-notte sm:text-2xl">
-            {comingSoon.join(" · ")}
+            {dict.comingSoon.join(" · ")}
           </p>
         </Reveal>
       </Container>
